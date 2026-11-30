@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261130.111855">
+<meta name="versao" content="20261130.121346">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#524F9C">
@@ -3843,6 +3843,16 @@ body.so-app{overflow:hidden}
 .trp-nota.briga{background:rgba(143,230,255,.13);border-color:rgba(143,230,255,.5)}
 .trc p{margin:0 0 10px}.trc ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
 .trc li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1)}.trc li span{color:var(--muted);font-size:13.5px}
+/* p103: quem tem repetida */
+.qt{margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid var(--panel-line);text-align:left}
+.qt-tit{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:800;font-size:14px}.qt-tit .ij{width:20px;height:20px}
+.qt-vazio{margin:0;color:var(--muted);font-size:13px}
+.qt-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qt-l li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08)}
+.qt-av{flex:none;width:34px;height:40px;display:grid;place-items:center}.qt-av .avatar{width:30px;height:38px}
+.qt-nome{display:grid;gap:1px;min-width:0;flex:1}.qt-nome b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qt-nome small{color:var(--muted);font-size:12px}
+.qt-l .btn{flex:none;width:auto}
+.qt-ja{flex:none;font-size:12px;font-weight:800;color:#B9F7D8}
 .pn-rank-li{cursor:pointer;border-radius:12px}
 .pn-rank-li:hover{background:rgba(255,255,255,.08)}
 /* ============================================================
@@ -15066,8 +15076,10 @@ function modalFigurinha(id, opts){
   modal("Figurinha " + c.n, `<div class="fig-det"><div class="fig-palco">${htmlFigurinha(c, ver ? Math.max(n, 1) : n, { botao: false, cls: "grande", semConta: true })}</div>
       ${pr && pr.fala && (n > 0 || ver) ? `<p class="fig-det-fala">“${esc(pr.fala)}”</p>` : ""}
       <p class="fig-det-rar r-${c.rar}">${ALBUM_ROT[c.rar]}</p>
-      <p class="muted small">${n > 1 ? `Você tem ${n}: ${n - 1} ${n - 1 === 1 ? "repetida" : "repetidas"} para trocar.` : n === 1 ? "Você tem esta figurinha." : "Você ainda não tem. Ela pode sair num pacote ou vir numa troca."}</p></div>`, m => {
+      <p class="muted small">${n > 1 ? `Você tem ${n}: ${n - 1} ${n - 1 === 1 ? "repetida" : "repetidas"} para trocar.` : n === 1 ? "Você tem esta figurinha." : "Você ainda não tem. Ela pode sair num pacote ou vir numa troca."}</p>
+      ${n === 0 && !ver && albumLiberado() ? `<div class="qt" id="qtBox"><p class="qt-tit">${iconeSVG("troca")}<span>Quem tem repetida na sala</span></p><p class="qt-vazio">Procurando…</p></div>` : ""}</div>`, (m, fechar) => {
     desenharFigurinhas(m);
+    if(m.querySelector("#qtBox")) quemTemRepetida(id, m.querySelector("#qtBox"), fechar);
     /* a figurinha grande inclina com o dedo (ou o mouse), como uma carta de verdade */
     const palco = m.querySelector(".fig-palco"), carta = palco.querySelector(".fig");
     if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -15302,7 +15314,8 @@ function telaTrocas(){
     carregarTrocas(true).then(() => { if(tabAtual === "album" && albumTrocasAberta && a !== trocasParaMim().length + "|" + trocasMinhasAbertas().length && !document.querySelector(".modal-bg")) telaTrocas(); }); }
 }
 /* propor uma troca: 1) escolhe o amigo da sala; 2) escolhe uma ou mais figurinhas dele e uma ou mais repetidas suas */
-async function modalTrocar(){
+async function modalTrocar(op){
+  op = op && op.uid ? op : null;
   if(!albumLiberado()){ modalAlbumTrancado(); return; }
   if(semSala()){ modal("Trocar figurinhas", `<p>Para trocar figurinhas você precisa estar numa sala. Entre na sala da sua turma em Minha conta → Salas.</p>`); return; }
   if(!trocasOk){ modal("Trocar figurinhas", `<p>As trocas ainda não foram liberadas: o administrador precisa publicar as regras novas do Firestore.</p>`); return; }
@@ -15377,7 +15390,9 @@ async function modalTrocar(){
         catch(e){ ocupado(bt, false); if(/permission|insufficient/i.test(String(e && (e.code || e.message)))){ trocasOk = false; erro.textContent = "As trocas ainda não foram liberadas: falta publicar as regras novas do Firestore."; } else erro.textContent = erroMsg(e); }
       };
     };
-    passo1();
+    const alvo = op && comRep.find(x => x.uid === op.uid);
+    if(alvo){ await passo2(alvo); if(op.quero){ const b = el.querySelector(`[data-quero="${op.quero}"]`); if(b){ b.click(); b.scrollIntoView({ block: "nearest" }); } } }
+    else passo1();
   });
 }
 
@@ -15531,6 +15546,30 @@ function sincronizarRepetidas(){
   }, 2500);
 }
 albumTique = (f => function(...a){ const r = f.apply(this, a); sincronizarRepetidas(); return r; })(albumTique);
+
+/* p103: quem da sala tem repetida de uma figurinha (pelo álbum que cada um deixa à vista da sala) */
+let _qtCache = { k: "", t: 0, l: [] };
+async function albunsDaSala(){
+  const sala = salaAtual(); if(!sala || sala.vazia) return null;
+  if(_qtCache.k === sala.id && Date.now() - _qtCache.t < 120000) return _qtCache.l;
+  await membrosAtivos(sala); const membros = ((membrosCache[sala.id] || {}).lista || []).filter(x => x.uid !== usuario.uid && x.status !== "pendente");
+  const l = (await Promise.all(membros.map(async x => { let pub = null; try{ pub = await perfilPublico(x.uid); }catch(e){} return pub && pub.albumEra === ALBUM_ERA && typeof pub.album === "string" ? Object.assign({}, x, { album: pub.album }) : null; }))).filter(Boolean);
+  _qtCache = { k: sala.id, t: Date.now(), l }; return l;
+}
+async function quemTemRepetida(id, box, fechar){
+  const i = ALBUM_CARTAS.findIndex(c => c.id === id), nome = ALBUM_IDX[id].nome;
+  let l = null; try{ l = await albunsDaSala(); }catch(e){}
+  if(!box.isConnected) return;
+  const titulo = `<p class="qt-tit">${iconeSVG("troca")}<span>Quem tem repetida na sala</span></p>`;
+  if(l === null){ box.innerHTML = titulo + `<p class="qt-vazio">Entre na sala da sua turma para trocar figurinhas.</p>`; return; }
+  const tem = l.map(x => ({ x, n: +x.album[i] || 0 })).filter(y => y.n > 1).sort((a, b) => b.n - a.n || String(a.x.nome).localeCompare(String(b.x.nome), "pt-BR"));
+  if(!tem.length){ box.innerHTML = titulo + `<p class="qt-vazio">Ninguém da sala tem ${esc(nome)} repetida agora. Ela pode sair num pacote!</p>`; return; }
+  const minhasRep = Object.keys(repetidasLivres(albumInventario())).length, jaPedi = uid => trocasMinhasAbertas().some(t => t.para === uid && trLista(t.quero).includes(id));
+  box.innerHTML = titulo + `<ul class="qt-l">${tem.map(({ x, n }) => `<li><span class="qt-av">${avatarSVG(personagemDe(x.profeta, x.nivel), x.nome, 0)}</span><span class="qt-nome"><b>${esc(x.nome || "?")}</b><small>tem ${n - 1} ${n - 1 === 1 ? "repetida" : "repetidas"}</small></span>
+      ${jaPedi(x.uid) ? `<span class="qt-ja">Proposta enviada ✓</span>` : `<button type="button" class="btn btn-main btn-sm" data-qt="${esc(x.uid)}" ${minhasRep ? "" : "disabled"}>Propor troca</button>`}</li>`).join("")}</ul>
+    ${minhasRep ? "" : `<p class="qt-vazio">Você ainda não tem figurinha repetida para oferecer em troca.</p>`}`;
+  box.querySelectorAll("[data-qt]").forEach(b => b.onclick = () => { tocar("toque"); fechar(); modalTrocar({ uid: b.dataset.qt, quero: id }); });
+}
 
 /* ============================================================
    ÍCONES PRÓPRIOS (modelo Joia)
