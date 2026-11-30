@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261130.091336">
+<meta name="versao" content="20261130.111855">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#524F9C">
@@ -3822,6 +3822,27 @@ body.so-app{overflow:hidden}
 .u-salas em{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(143,230,255,.16);border:1px solid rgba(143,230,255,.45);color:#CFF6FF}
 .u-salas em.pend{background:rgba(255,226,122,.14);border-color:rgba(255,226,122,.5);color:#FFE9A8}
 .u-salas em.sem{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:var(--muted)}
+/* p102: trocas mais claras */
+.tr-cel{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.tr-tag{display:block;padding:3px 4px;border-radius:8px;font:800 10.5px/1.15 "Barlow",sans-serif;text-align:center;white-space:normal}
+.tr-tag.nova{background:rgba(62,224,160,.2);border:1px solid rgba(62,224,160,.7);color:#B9F7D8}
+.tr-tag.tem{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.75)}
+.tr-tag.unica{background:rgba(255,212,92,.16);border:1px solid rgba(255,212,92,.55);color:#FFE7A3}
+.tr-cel.tem .fig.mini{filter:saturate(.75)}
+.tr-cel.sel::after{top:22px}
+.tr-grade.so-falta .tr-cel.tem{display:none}
+.tr-leg{display:inline-block;padding:1px 6px;border-radius:6px;font-weight:800;font-size:11px}
+.tr-leg.nova{background:rgba(62,224,160,.2);color:#B9F7D8}.tr-leg.tem{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)}
+.tr-filtro{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:12.5px;font-weight:700;cursor:pointer}
+.tr-filtro input{width:18px;height:18px;accent-color:#3EE0A0}
+.tr-rodape{flex-wrap:wrap}
+.tr-alertas{display:grid;gap:5px;flex:1 1 100%;max-height:30vh;overflow-y:auto}.tr-alertas:empty{display:none}
+.tr-alerta{margin:0;padding:6px 9px;border-radius:10px;background:rgba(255,212,92,.18);border:1px solid rgba(255,212,92,.55);font-size:12px;line-height:1.3}
+.tr-alerta.azul{background:rgba(143,230,255,.13);border-color:rgba(143,230,255,.5)}
+.trp-cel{display:flex;flex-direction:column;gap:4px;min-width:0}
+.trp-nota.briga{background:rgba(143,230,255,.13);border-color:rgba(143,230,255,.5)}
+.trc p{margin:0 0 10px}.trc ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.trc li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1)}.trc li span{color:var(--muted);font-size:13.5px}
 .pn-rank-li{cursor:pointer;border-radius:12px}
 .pn-rank-li:hover{background:rgba(255,255,255,.08)}
 /* ============================================================
@@ -4524,6 +4545,7 @@ function dbFirebase(){
     async minhasTrocas(uid){ const [a, b] = await Promise.all([lista(col("trocas").where("de","==",uid)), lista(col("trocas").where("para","==",uid))]); return a.concat(b); },
     async responderTroca(id, status){ await col("trocas").doc(id).update({ status, respondido: Date.now() }); },
     async cancelarTroca(id){ await col("trocas").doc(id).delete(); },
+    async trocaCancelada(id, motivo){ await col("trocas").doc(id).update({ status: "cancelado", respondido: Date.now(), motivo }); },
     async getConfig(){ const d = await col("config").doc("geral").get(); return d.exists ? d.data() : {}; },
     async salvarConfig(c){ await col("config").doc("geral").set(c, {merge:true}); },
     // Salas (turmas) e seus membros. Membro: id = salaId_uid, status "ativo" | "pendente"
@@ -4684,6 +4706,7 @@ function dbLocal(){
     async minhasTrocas(uid){ const d = ler().trocas || {}; return Object.keys(d).filter(k => d[k].de === uid || d[k].para === uid).map(k => Object.assign({id:k}, d[k])); },
     async responderTroca(id, status){ const d = ler(); if(d.trocas && d.trocas[id]){ Object.assign(d.trocas[id], { status, respondido: Date.now() }); gravar(d); } },
     async cancelarTroca(id){ const d = ler(); if(d.trocas){ delete d.trocas[id]; gravar(d); } },
+    async trocaCancelada(id, motivo){ const d = ler(); if(d.trocas && d.trocas[id] && d.trocas[id].status === "pendente"){ Object.assign(d.trocas[id], { status: "cancelado", respondido: Date.now(), motivo }); gravar(d); } },
     async getConfig(){ return ler().config || {}; },
     async salvarConfig(c){ const d = ler(); d.config = Object.assign(d.config||{}, c); gravar(d); },
     async getSala(id){ const d = ler(); return (d.salas||{})[id] ? Object.assign({id}, d.salas[id]) : null; },
@@ -15135,6 +15158,9 @@ async function carregarTrocas(forcar){
   TROCAS.forEach(t => { if(t.status === "aceito" && t.de === usuario.uid && !notas[t.id]){ const dei = trLista(t.dou), veio = trLista(t.quero); notas[t.id] = { m: dei, r: veio }; mudou++;
     aviso(`${t.paraNome || "Seu amigo"} aceitou a troca: você recebeu ${veio.length ? trNomes(veio) : "as figurinhas"}!`); } });
   if(mudou){ perfil.figTrocas = notas; DB.salvarUsuario(usuario.uid, { figTrocas: notas }).catch(()=>{}); conferirPaginasDoAlbum(); if(typeof sincronizarPerfilPublico === "function") sincronizarPerfilPublico(); }
+  /* p102: propostas minhas aceitas -> as outras que brigam pela mesma figurinha caem (se a função do Firebase ainda não fez) */
+  for(const t of TROCAS.filter(t => t.status === "aceito" && t.de === usuario.uid && (t.respondido || 0) > Date.now() - 30 * 864e5)){ if(trocasEmConflito(t).length) await cancelarConflitos(t); }
+  setTimeout(avisarTrocasCanceladas, 400);
   return TROCAS;
 }
 const trocasParaMim = () => usuario ? TROCAS.filter(t => t.para === usuario.uid && t.status === "pendente") : [];
@@ -15170,6 +15196,42 @@ function conferirTrocas(){
 setInterval(conferirTrocas, 180000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) conferirTrocas(); });
 const trocasMinhasAbertas = () => TROCAS.filter(t => t.de === usuario.uid && t.status === "pendente");
+/* p102: o que EU perco e ganho numa troca */
+const trMeuLado = t => t.de === usuario.uid ? { perde: trLista(t.dou), ganha: trLista(t.quero) } : { perde: trLista(t.quero), ganha: trLista(t.dou) };
+const trOutro = t => t.de === usuario.uid ? (t.paraNome || "?") : (t.deNome || "?");
+/* propostas abertas que brigam com a troca t: eu daria a mesma figurinha, ou receberia a mesma figurinha */
+function trocasEmConflito(t){
+  const a = trMeuLado(t);
+  return TROCAS.filter(o => o.id !== t.id && o.status === "pendente" && (o.de === usuario.uid || o.para === usuario.uid)).map(o => {
+    const b = trMeuLado(o), saiu = a.perde.filter(c => b.perde.includes(c)), veio = a.ganha.filter(c => b.ganha.includes(c));
+    return saiu.length || veio.length ? { t: o, saiu, veio } : null; }).filter(Boolean);
+}
+/* cancela (no jogo) as propostas que brigam com a troca aceita; a função do Firebase faz o mesmo do lado do servidor */
+async function cancelarConflitos(t, visto){
+  const lista = trocasEmConflito(t);
+  for(const { t: o, saiu, veio } of lista){
+    const motivo = { troca: t.id, quem: usuario.uid, tipo: veio.length ? "recebeu" : "deu", cartas: veio.length ? veio : saiu };
+    try{ await DB.trocaCancelada(o.id, motivo); }
+    catch(e){ try{ if(o.de === usuario.uid) await DB.cancelarTroca(o.id); else await DB.responderTroca(o.id, "recusado"); }catch(e2){ console.warn("cancelar conflito", e2); continue; } }
+    o.status = "cancelado"; o.motivo = motivo; if(visto) trAvisada(o.id);
+  }
+  return lista;
+}
+const trTxtConflito = (c, puro) => `${c.t.de === usuario.uid ? "sua proposta para" : "a proposta de"} ${puro ? trOutro(c.t) : esc(trOutro(c.t))} (${puro ? trNomes(c.veio.length ? c.veio : c.saiu) : esc(trNomes(c.veio.length ? c.veio : c.saiu))})`;
+const _trAvKey = () => KEY + ":trocasCanceladasVistas:" + usuario.uid;
+function trAvisada(id){ const v = lsGet(_trAvKey(), []); if(!v.includes(id)){ v.push(id); lsSet(_trAvKey(), v.slice(-150)); } }
+/* avisa as propostas canceladas sozinhas (pela troca aceita de alguém) que eu ainda não vi */
+function avisarTrocasCanceladas(){
+  if(!usuario) return; const vistas = lsGet(_trAvKey(), []);
+  const novas = TROCAS.filter(t => t.status === "cancelado" && t.motivo && !vistas.includes(t.id) && (t.de === usuario.uid || t.para === usuario.uid));
+  if(!novas.length) return;
+  novas.forEach(t => trAvisada(t.id));
+  const linha = t => { const m = t.motivo || {}, cs = trLista(m.cartas), eu = m.quem === usuario.uid, nome = cs.length ? trNomes(cs) : "a figurinha";
+    return `<li><b>${t.de === usuario.uid ? "Sua proposta para " + esc(t.paraNome || "?") : "A proposta de " + esc(t.deNome || "?")}</b><span>${eu ? (m.tipo === "recebeu" ? `Você já recebeu ${esc(nome)} em outra troca.` : `${esc(nome)} já saiu do seu álbum em outra troca.`)
+      : (m.tipo === "recebeu" ? `${esc(String(t.de === usuario.uid ? t.paraNome : t.deNome || "").split(" ")[0] || "A outra pessoa")} já recebeu ${esc(nome)} em outra troca.` : `${esc(nome)} já foi trocada pela outra pessoa.`)}</span></li>`; };
+  modal("Propostas canceladas", `<div class="trc"><p>Para ninguém ficar com figurinha repetida sem querer, nem perder a única que tem, ${novas.length === 1 ? "esta proposta foi cancelada" : "estas propostas foram canceladas"} sozinha${novas.length === 1 ? "" : "s"}:</p><ul>${novas.map(linha).join("")}</ul>
+    <div class="btn-row uma"><button type="button" class="btn btn-main" id="trcOk" style="width:100%">Entendi</button></div></div>`, (m, fechar) => { m.querySelector("#trcOk").onclick = fechar; });
+}
 /* repetidas livres: não conta a que já está oferecida numa proposta aberta */
 function repetidasLivres(inv){ const r = {}; ALBUM_CARTAS.forEach(c => { const n = (inv[c.id] || 0) - 1; if(n > 0) r[c.id] = n; }); trocasMinhasAbertas().forEach(t => trLista(t.dou).forEach(id => { if(r[id]) r[id]--; })); return r; }
 /* quantas de cada figurinha eu ainda posso dar: o que tenho menos o que já ofereci nas minhas propostas abertas */
@@ -15178,14 +15240,18 @@ async function responderTroca(id, aceitar){
   const t = TROCAS.find(x => x.id === id); if(!t || t.status !== "pendente") return;
   const inv = albumInventario(), dou = trLista(t.dou), quero = trLista(t.quero), nomes = l => l.map(i => ALBUM_IDX[i].nome).join(", ");
   if(aceitar){
-    const livre = trDisponivel(inv), falta = quero.filter(i => !((inv[i] || 0) > 0)), presas = quero.filter(i => (inv[i] || 0) > 0 && livre[i] <= 0);
+    const livre = trDisponivel(inv), falta = quero.filter(i => !((inv[i] || 0) > 0)), presas = quero.filter(i => (inv[i] || 0) > 0 && livre[i] <= 0);          // p102: as presas em outra proposta minha não travam: aquela proposta é cancelada
     if(falta.length){ aviso(`Você não tem mais ${nomes(falta)}. Não dá para aceitar esta troca.`); return; }
-    if(presas.length){ aviso(`Você já ofereceu ${nomes(presas)} em outra proposta sua. Cancele aquela antes de aceitar esta.`); return; }
-    const unicas = quero.filter(i => livre[i] === 1);
-    if(unicas.length && !(await confirmar("Aceitar a troca", `Você só tem uma de: ${nomes(unicas)}. Se trocar, ${unicas.length === 1 ? "ela sai" : "elas saem"} do seu álbum. Trocar mesmo assim?`, "Trocar"))) return;
+    const brigas = trocasEmConflito(t), idsBriga = new Set(brigas.map(c => c.t.id)), reservada = {}; trocasMinhasAbertas().filter(o => !idsBriga.has(o.id)).forEach(o => trLista(o.dou).forEach(i => { reservada[i] = (reservada[i] || 0) + 1; }));
+    const unicas = quero.filter(i => (inv[i] || 0) - (reservada[i] || 0) <= 1);
+    const partes = [];
+    if(unicas.length) partes.push(`Você só tem uma de: ${nomes(unicas)}. Se trocar, ${unicas.length === 1 ? "ela sai" : "elas saem"} do seu álbum.`);
+    if(brigas.length) partes.push(`${brigas.length === 1 ? "Outra proposta envolve" : "Outras propostas envolvem"} a mesma figurinha e ${brigas.length === 1 ? "será cancelada" : "serão canceladas"}: ${brigas.map(c => trTxtConflito(c, true)).join("; ")}.`);
+    if(partes.length && !(await confirmar("Aceitar a troca", partes.join(" "), "Trocar", "btn-main"))) return;
   }
   try{ await DB.responderTroca(id, aceitar ? "aceito" : "recusado"); }catch(e){ aviso(erroMsg(e)); return; }
-  t.status = aceitar ? "aceito" : "recusado";
+  t.status = aceitar ? "aceito" : "recusado"; t.respondido = Date.now();
+  if(aceitar){ const c = await cancelarConflitos(t, true); if(c.length) setTimeout(() => aviso(`${c.length === 1 ? "1 proposta que envolvia" : c.length + " propostas que envolviam"} a mesma figurinha ${c.length === 1 ? "foi cancelada" : "foram canceladas"}.`), 1800); }
   if(aceitar){ const notas = Object.assign({}, trocaNotas(), { [id]: { m: quero, r: dou } }); perfil.figTrocas = notas; DB.salvarUsuario(usuario.uid, { figTrocas: notas }).catch(()=>{});
     tocar("ajuda"); aviso(`Troca feita: você recebeu ${trNomes(dou)}!`); conferirPaginasDoAlbum(); if(typeof sincronizarPerfilPublico === "function") sincronizarPerfilPublico(); }
   else aviso("Troca recusada.");
@@ -15197,25 +15263,30 @@ let albumTrocasAberta = false;
 function htmlProposta(t){
   const minha = t.de === usuario.uid, dou = trLista(t.dou).map(id => ALBUM_IDX[id]), quero = trLista(t.quero).map(id => ALBUM_IDX[id]); if(!dou.length || !quero.length) return "";
   const inv = albumInventario(), recebo = minha ? quero : dou, dando = minha ? dou : quero;
-  const cartas = (l, boa) => `<div class="trp-cartas">${l.map(c => htmlFigurinha(c, 1, { cls: "mini" + (boa(c) ? " boa" : ""), attr: `data-ver="${c.id}"`, semConta: true })).join("")}</div>`;
+  const tag = (c, lado) => { const n = inv[c.id] || 0; return lado === "recebe" ? (n ? `<span class="tr-tag tem">Você já tem${n > 1 ? " " + n : ""}</span>` : `<span class="tr-tag nova">✨ Você não tem</span>`) : `<span class="tr-tag ${n > 1 ? "tem" : "unica"}">${n > 1 ? "Você tem " + n : "Sua única!"}</span>`; };
+  const cartas = (l, boa, lado) => `<div class="trp-cartas">${l.map(c => `<div class="trp-cel">${tag(c, lado)}${htmlFigurinha(c, 1, { cls: "mini" + (boa(c) ? " boa" : ""), attr: `data-ver="${c.id}"`, semConta: true })}</div>`).join("")}</div>`;
+  const brigas = trocasEmConflito(t), _idsB = new Set(brigas.map(c => c.t.id)), _res = {}; trocasMinhasAbertas().filter(o => !_idsB.has(o.id) && o.id !== t.id).forEach(o => trLista(o.dou).forEach(i => { _res[i] = (_res[i] || 0) + 1; }));
+  const unicas2 = minha ? [] : dando.filter(c => (inv[c.id] || 0) - (_res[c.id] || 0) === 1);
   const livre = trDisponivel(inv), sem = minha ? [] : dando.filter(c => !(livre[c.id] > 0)), unicas = minha ? [] : dando.filter(c => livre[c.id] === 1), lista = l => l.map(c => esc(c.nome)).join(", ");
   return `<section class="panel trp ${minha ? "minha" : "chegou"}">
       <header class="trp-cab"><span>${minha ? `Você propôs para <b>${esc(t.paraNome || "?")}</b>` : `<b>${esc(t.deNome || "?")}</b> propõe`}</span><small>${t.criado && typeof haQuanto === "function" ? haQuanto(t.criado) : ""}</small></header>
       <div class="trp-lados">
-        <div class="trp-lado recebe"><p class="trp-rot"><span>Você recebe</span><em>${recebo.length}</em></p>${cartas(recebo, c => !((inv[c.id] || 0) > 0))}</div>
+        <div class="trp-lado recebe"><p class="trp-rot"><span>Você recebe</span><em>${recebo.length}</em></p>${cartas(recebo, c => !((inv[c.id] || 0) > 0), "recebe")}</div>
         <span class="trp-seta" aria-hidden="true">${iconeSVG("troca")}</span>
-        <div class="trp-lado da"><p class="trp-rot"><span>Você dá</span><em>${dando.length}</em></p>${cartas(dando, () => false)}</div>
+        <div class="trp-lado da"><p class="trp-rot"><span>Você dá</span><em>${dando.length}</em></p>${cartas(dando, () => false, "da")}</div>
       </div>
-      ${sem.length ? `<p class="trp-nota ruim">Você não tem livre: ${lista(sem)}. Não dá para aceitar agora.</p>` : unicas.length ? `<p class="trp-nota">Atenção: você só tem uma de ${lista(unicas)}. Se aceitar, ${unicas.length === 1 ? "ela sai" : "elas saem"} do seu álbum.</p>` : ""}
+      ${(() => { const semReal = sem.filter(c => !((inv[c.id] || 0) > 0)); return semReal.length ? `<p class="trp-nota ruim">Você não tem mais: ${lista(semReal)}. Não dá para aceitar esta troca.</p>` : unicas2.length ? `<p class="trp-nota">Atenção: você só tem uma de ${lista(unicas2)}. Se aceitar, ${unicas2.length === 1 ? "ela sai" : "elas saem"} do seu álbum.</p>` : ""; })()}
+      ${recebo.some(c => (inv[c.id] || 0) > 0) ? `<p class="trp-nota">Você já tem ${lista(recebo.filter(c => (inv[c.id] || 0) > 0))}: ${recebo.filter(c => (inv[c.id] || 0) > 0).length === 1 ? "ela vai" : "elas vão"} ficar repetida${recebo.filter(c => (inv[c.id] || 0) > 0).length === 1 ? "" : "s"}.</p>` : ""}
+      ${brigas.length ? `<p class="trp-nota briga"><b>Mesma figurinha em outra proposta:</b> ${brigas.map(trTxtConflito).join("; ")}. Se uma for aceita, a outra é cancelada sozinha.</p>` : ""}
       <div class="btn-row ${minha ? "uma" : ""}">${minha ? `<button type="button" class="btn btn-ghost" data-tr-cancelar="${esc(t.id)}">Cancelar a proposta</button>`
-        : `<button type="button" class="btn btn-main" data-tr-aceitar="${esc(t.id)}" ${sem.length ? "disabled" : ""}>Aceitar</button><button type="button" class="btn btn-ghost" data-tr-recusar="${esc(t.id)}">Recusar</button>`}</div></section>`;
+        : `<button type="button" class="btn btn-main" data-tr-aceitar="${esc(t.id)}" ${sem.some(c => !((inv[c.id] || 0) > 0)) ? "disabled" : ""}>Aceitar</button><button type="button" class="btn btn-ghost" data-tr-recusar="${esc(t.id)}">Recusar</button>`}</div></section>`;
 }
 function telaTrocas(){
   tabAtual = "album"; albumTrocasAberta = true; albumAberto = ""; atualizarCasca(); pararTimer();
   const paraMim = trocasParaMim(), minhas = trocasMinhasAbertas();
   app.innerHTML = `<div class="estudo-area alb trp-tela">
       <div class="lv-topo"><button type="button" class="pg-voltar" id="trpVoltar"><span aria-hidden="true">‹</span>Álbuns</button><div><b>Propostas de troca</b><small>${paraMim.length} para responder · ${minhas.length} ${minhas.length === 1 ? "enviada" : "enviadas"}</small></div></div>
-      ${paraMim.length || minhas.length ? `<p class="trp-dica">${iconeSVG("lupa")}<span>Toque numa figurinha para ver a carta inteira antes de decidir. O ponto verde marca as que faltam no seu álbum.</span></p>` : ""}
+      ${paraMim.length || minhas.length ? `<p class="trp-dica">${iconeSVG("lupa")}<span>Toque numa figurinha para ver a carta inteira. <b class="tr-leg nova">✨ Você não tem</b> é figurinha nova para o seu álbum; <b class="tr-leg tem">Você já tem</b> vai virar repetida.</span></p>` : ""}
       ${paraMim.length ? `<h2 class="trp-tit">Para você responder</h2>${paraMim.map(htmlProposta).join("")}` : ""}
       ${minhas.length ? `<h2 class="trp-tit">Enviadas por você</h2>${minhas.map(htmlProposta).join("")}` : ""}
       ${!paraMim.length && !minhas.length ? `<section class="panel trp-vazio">${iconeSVG("troca")}<p>Nenhuma proposta aberta agora.</p></section>` : ""}
@@ -15264,19 +15335,30 @@ async function modalTrocar(){
       if(!txt){ el.innerHTML = voltar + `<p class="vazio">${esc(outro.nome || "Essa pessoa")} ainda não abriu o álbum nesta versão do jogo.</p>`; el.querySelector("#trVoltar").onclick = passo1; return; }
       if(!pedir.length || !dar.length){ el.innerHTML = voltar + `<p class="vazio">${!pedir.length ? `${esc(outro.nome || "Essa pessoa")} não tem figurinhas repetidas agora.` : "Você não tem figurinhas repetidas livres para oferecer."}</p>`; el.querySelector("#trVoltar").onclick = passo1; return; }
       const quero = [], dou = [], primeiro = esc(String(outro.nome || "essa pessoa").split(" ")[0]);
-      const grade = (lista, attr, marca) => `<div class="tr-grade">${lista.map(c => `<div class="tr-cel">${htmlFigurinha(c, 1, { cls: "mini" + (marca(c) ? " boa" : ""), attr: `${attr}="${c.id}" aria-pressed="false"`, semConta: true })}<button type="button" class="tr-ver" data-ver="${c.id}" aria-label="Ver a carta: ${esc(c.nome)}">${iconeSVG("lupa")}</button></div>`).join("")}</div>`;
+      const pedidas = {}; trocasMinhasAbertas().forEach(t => trLista(t.quero).forEach(id => { (pedidas[id] = pedidas[id] || []).push(t.paraNome || "?"); }));
+      const etiqueta = (c, attr) => { if(attr === "data-quero"){ const n = inv[c.id] || 0; return n ? `<span class="tr-tag tem">Você já tem${n > 1 ? " " + n : ""}</span>` : `<span class="tr-tag nova">✨ Você não tem</span>`; }
+        return dele[c.id] > 0 ? `<span class="tr-tag tem">${primeiro} já tem</span>` : `<span class="tr-tag nova">✨ ${primeiro} não tem</span>`; };
+      const grade = (lista, attr, marca) => `<div class="tr-grade" data-grade="${attr}">${lista.map(c => `<div class="tr-cel ${marca(c) ? "falta" : "tem"}">${etiqueta(c, attr)}${htmlFigurinha(c, 1, { cls: "mini", attr: `${attr}="${c.id}" aria-pressed="false"`, semConta: true })}<button type="button" class="tr-ver" data-ver="${c.id}" aria-label="Ver a carta: ${esc(c.nome)}">${iconeSVG("lupa")}</button></div>`).join("")}</div>`;
+      const nFalta = pedir.filter(c => !((inv[c.id] || 0) > 0)).length;
       el.innerHTML = voltar + `
         <section class="tr-bloco"><p class="tr-tit"><span class="tr-n">1</span><span>Você recebe de <b>${esc(outro.nome || "?")}</b></span><em id="trQn">0</em></p>
-          <p class="tr-dica">Toque para escolher uma ou mais. Ponto verde: falta no seu álbum.</p>${grade(pedir, "data-quero", c => !((inv[c.id] || 0) > 0))}</section>
+          <p class="tr-dica">Toque para escolher. <b class="tr-leg nova">✨ Você não tem</b> = figurinha nova para você. <b class="tr-leg tem">Você já tem</b> = vai ficar repetida.</p>
+          <label class="tr-filtro"><input type="checkbox" id="trSoFalta" ${nFalta ? "" : "disabled"}><span>Mostrar só as que me faltam (${nFalta})</span></label>${grade(pedir, "data-quero", c => !((inv[c.id] || 0) > 0))}</section>
         <div class="tr-meio" aria-hidden="true">${iconeSVG("troca")}</div>
         <section class="tr-bloco"><p class="tr-tit"><span class="tr-n">2</span><span>Você dá em troca</span><em id="trDn">0</em></p>
-          <p class="tr-dica">São as suas repetidas livres. Ponto verde: falta no álbum de ${primeiro}.</p>${grade(dar, "data-dou", c => !(dele[c.id] > 0))}</section>
+          <p class="tr-dica">São as suas repetidas livres. <b class="tr-leg nova">✨ ${primeiro} não tem</b> = mais chance de ${primeiro} aceitar.</p>${grade(dar, "data-dou", c => !(dele[c.id] > 0))}</section>
         <p class="erro" id="trErro"></p>
-        <div class="tr-rodape"><p id="trResumo">Escolha as figurinhas dos dois lados.</p><button type="button" class="btn btn-main" id="trPropor" disabled>Propor a troca</button></div>`;
+        <div class="tr-rodape"><div class="tr-alertas" id="trAlertas" aria-live="polite"></div><p id="trResumo">Escolha as figurinhas dos dois lados.</p><button type="button" class="btn btn-main" id="trPropor" disabled>Propor a troca</button></div>`;
       desenharFigurinhas(el);
       el.querySelector("#trVoltar").onclick = passo1;
       const erro = el.querySelector("#trErro"), bt = el.querySelector("#trPropor");
-      const resumo = () => { el.querySelector("#trQn").textContent = quero.length; el.querySelector("#trDn").textContent = dou.length; bt.disabled = !(quero.length && dou.length);
+      const alertas = () => { const l = [];
+        quero.filter(id => (inv[id] || 0) > 0).forEach(id => l.push(`<p class="tr-alerta">⚠️ Você já tem <b>${esc(ALBUM_IDX[id].nome)}</b>. Se receber, ela vai ficar repetida.</p>`));
+        quero.filter(id => pedidas[id]).forEach(id => l.push(`<p class="tr-alerta azul">🔁 Você já pediu <b>${esc(ALBUM_IDX[id].nome)}</b> para ${esc(pedidas[id].join(", "))}. Se uma das propostas for aceita, as outras pela mesma figurinha são canceladas sozinhas.</p>`));
+        dou.filter(id => dele[id] > 0).forEach(id => l.push(`<p class="tr-alerta">⚠️ ${primeiro} já tem <b>${esc(ALBUM_IDX[id].nome)}</b>. ${primeiro} pode não aceitar: prefira as marcadas com ✨.</p>`));
+        el.querySelector("#trAlertas").innerHTML = l.join(""); };
+      const soFalta = el.querySelector("#trSoFalta"); if(soFalta) soFalta.onchange = () => el.querySelector('[data-grade="data-quero"]').classList.toggle("so-falta", soFalta.checked);
+      const resumo = () => { alertas(); el.querySelector("#trQn").textContent = quero.length; el.querySelector("#trDn").textContent = dou.length; bt.disabled = !(quero.length && dou.length);
         el.querySelector("#trResumo").innerHTML = quero.length || dou.length ? `Você dá <b>${dou.length}</b> e recebe <b>${quero.length}</b>` : "Escolha as figurinhas dos dois lados."; };
       const marcar = (lista, outra, b, id) => { erro.textContent = "";
         const i = lista.indexOf(id);
