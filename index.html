@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261130.121346">
+<meta name="versao" content="20261130.161224">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#524F9C">
@@ -15171,7 +15171,8 @@ async function carregarTrocas(forcar){
     aviso(`${t.paraNome || "Seu amigo"} aceitou a troca: você recebeu ${veio.length ? trNomes(veio) : "as figurinhas"}!`); } });
   if(mudou){ perfil.figTrocas = notas; DB.salvarUsuario(usuario.uid, { figTrocas: notas }).catch(()=>{}); conferirPaginasDoAlbum(); if(typeof sincronizarPerfilPublico === "function") sincronizarPerfilPublico(); }
   /* p102: propostas minhas aceitas -> as outras que brigam pela mesma figurinha caem (se a função do Firebase ainda não fez) */
-  for(const t of TROCAS.filter(t => t.status === "aceito" && t.de === usuario.uid && (t.respondido || 0) > Date.now() - 30 * 864e5)){ if(trocasEmConflito(t).length) await cancelarConflitos(t); }
+  /* só cai a proposta que já existia quando a troca foi aceita; uma proposta nova, feita depois (ex.: com outra repetida da mesma figurinha), não é cancelada */
+  for(const t of TROCAS.filter(t => t.status === "aceito" && t.de === usuario.uid && (t.respondido || 0) > Date.now() - 30 * 864e5)){ const ate = t.respondido || 0; if(ate && trocasEmConflito(t).some(c => (c.t.criado || 0) < ate)) await cancelarConflitos(t, false, ate); }
   setTimeout(avisarTrocasCanceladas, 400);
   return TROCAS;
 }
@@ -15219,8 +15220,8 @@ function trocasEmConflito(t){
     return saiu.length || veio.length ? { t: o, saiu, veio } : null; }).filter(Boolean);
 }
 /* cancela (no jogo) as propostas que brigam com a troca aceita; a função do Firebase faz o mesmo do lado do servidor */
-async function cancelarConflitos(t, visto){
-  const lista = trocasEmConflito(t);
+async function cancelarConflitos(t, visto, ate){
+  const lista = trocasEmConflito(t).filter(c => !ate || (c.t.criado || 0) < ate);          // ate: só as propostas feitas ANTES da troca ser aceita
   for(const { t: o, saiu, veio } of lista){
     const motivo = { troca: t.id, quem: usuario.uid, tipo: veio.length ? "recebeu" : "deu", cartas: veio.length ? veio : saiu };
     try{ await DB.trocaCancelada(o.id, motivo); }
@@ -16023,6 +16024,27 @@ function modalPedirAvisos(){
     setTimeout(() => { if(!document.querySelector(".modal-bg") && avisosPodemSerPedidos()) modalPedirAvisos(); }, 600);
   }, 1500);
 })();
+/* p104: conserta o menu fora do lugar no iPhone */
+(function(){
+  if(typeof window === "undefined" || !("ontouchstart" in window) || !/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)) return;
+  let t = 0;
+  const fora = () => { const n = document.getElementById("nav"); if(!n || n.hidden || innerWidth >= 900) return false;
+    const vv = window.visualViewport, alto = vv ? vv.height + vv.offsetTop : innerHeight, r = n.getBoundingClientRect();
+    return Math.abs(r.bottom - alto) > 3 || Math.abs(innerHeight - (vv ? vv.height : innerHeight)) > 3; };
+  const refazer = (sempre) => { clearTimeout(t); t = setTimeout(() => {
+    if(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;   /* teclado aberto: deixa como está */
+    if(!sempre && !fora()) return;
+    ["nav", "topbar"].forEach(id => { const e = document.getElementById(id); if(!e) return; const d = e.style.display; e.style.display = "none"; void e.offsetHeight; e.style.display = d; });
+    const x = scrollX, y = scrollY; window.scrollTo(x, y + 1); window.scrollTo(x, y);
+  }, 250); };
+  document.addEventListener("focusout", () => refazer(true));
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) refazer(true); });
+  window.addEventListener("pageshow", () => refazer(true));
+  window.addEventListener("orientationchange", () => refazer(true));
+  if(window.visualViewport) visualViewport.addEventListener("resize", () => refazer(false));
+  document.addEventListener("touchend", () => refazer(false), { passive: true });
+})();
+
 
 </script>
 </body>
