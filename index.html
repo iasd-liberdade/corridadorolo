@@ -2,8 +2,27 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261208.000008">
+<meta name="versao" content="20261208.135847">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>
+/* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
+   Vale para telas de toque com o lado menor a partir de 600 px (iPad, tablets Android). Computador não muda. */
+(function(){
+  const vp = document.querySelector('meta[name="viewport"]'); if(!vp) return;
+  const original = vp.getAttribute("content");
+  const ajustar = () => {
+    const toque = window.matchMedia && matchMedia("(pointer: coarse)").matches, sw = screen.width, sh = screen.height, menor = Math.min(sw, sh);
+    if(!toque || menor < 600){ if(vp.getAttribute("content") !== original) vp.setAttribute("content", original); document.documentElement.classList.remove("tablet"); return; }
+    const retrato = (window.orientation != null ? Math.abs(window.orientation) !== 90 : sh >= sw), largura = retrato ? Math.min(sw, sh) : Math.max(sw, sh);
+    const w = Math.round(retrato ? Math.max(430, Math.min(560, largura / 1.7)) : Math.max(480, Math.min(590, largura / 2)));
+    vp.setAttribute("content", `width=${w}, user-scalable=no, viewport-fit=cover`);
+    document.documentElement.classList.add("tablet");
+  };
+  ajustar();
+  window.addEventListener("orientationchange", () => setTimeout(ajustar, 60));
+  window.addEventListener("resize", () => { clearTimeout(ajustar._t); ajustar._t = setTimeout(ajustar, 150); });
+})();
+</script>
 <title>Corrida do Rolo · Quiz da Lição</title>
 <meta name="theme-color" content="#4C489A">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7128,6 +7147,138 @@ html body .gm-btn.gm-edit-pers:not(#zz1){background:#fff !important;color:#3D3B8
 
 </style>
 <style>
+/* ===== Duplas da semana (Ranking) ===== */
+.dp-info > b{display:block;font-size:15px;margin-bottom:4px}
+.dp-info p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.dp-minha{display:grid;gap:10px}
+.dp-minha-cab{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:15px}
+.dp-minha-cab em{font-style:normal;font-size:14px;padding:3px 10px;border-radius:99px;background:#fff;color:#2B2580}
+.dp-minha-par{display:flex;align-items:center;justify-content:center;gap:10px}
+.dp-pess{display:grid;justify-items:center;gap:2px;min-width:0;flex:1}
+.dp-pess b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-pess small{color:var(--muted);font-size:12.5px}
+.dp-pess .dp-av{width:56px;height:62px}
+.dp-pess .dp-av .avatar{width:48px;height:58px}
+.dp-mais{font-size:26px;font-weight:900;opacity:.8}
+.dp-total{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.dp-total b{font-size:20px}
+.dp-hoje{margin:0;font-size:13px;color:var(--muted)}
+.dp-hoje.ok{color:#FFE27A}
+.dp-vale{margin:0;font-size:13px}
+.dp-sem p{margin:0;font-size:13.5px;line-height:1.45}
+.dp-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dp-lista li{display:grid;grid-template-columns:32px auto 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.07)}
+.dp-lista li.eu{background:rgba(255,226,122,.16);box-shadow:inset 0 0 0 1px rgba(255,226,122,.5)}
+.dp-pos{font-weight:900;text-align:center;font-size:17px}
+.dp-avs{display:flex}
+.dp-avs .dp-av{width:32px;height:36px;display:grid;place-items:center}
+.dp-avs .dp-av + .dp-av{margin-left:-8px}
+.dp-avs .dp-av .avatar{width:28px;height:34px}
+.dp-nomes{min-width:0;display:grid}
+.dp-nomes b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-nomes small{color:var(--muted);font-size:12px}
+.dp-pts{display:grid;justify-items:end}
+.dp-pts b{font-size:15px}
+.dp-pts em{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px;background:#fff;color:#2B2580}
+.dp-nota{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.dp-av{cursor:pointer}
+.dpm{display:grid;gap:12px;text-align:center}
+.dpm-bloco{display:grid;gap:8px;padding:12px;border-radius:14px;background:#fff;border:1px solid rgba(43,37,128,.15)}
+.dpm-sala{font-weight:800;color:#2B2580;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px}
+.dpm-par{display:flex;align-items:center;justify-content:center;gap:12px}
+.dpm-p{display:grid;justify-items:center;gap:4px;min-width:0;flex:1}
+.dpm-p b{font-size:15px;color:#2B2580;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dpm-av{width:64px;height:72px;display:grid;place-items:center}
+.dpm-av .avatar{width:56px;height:68px}
+.dpm-mais{font-size:28px;font-weight:900;color:#2B2580}
+.dpm-solo,.dpm-tx{margin:0;font-size:14px;line-height:1.45;color:#3B3670}
+.dpm-obs{color:#6A6690;font-size:12px}
+.dpm .btn-row{display:flex;gap:8px}.dpm .btn-row .btn{flex:1}
+.dpm-reel{position:relative;height:118px;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#2E2A78,#423DA0);box-shadow:inset 0 3px 10px rgba(0,0,0,.35);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.dpm-faixa{position:absolute;left:0;top:0;bottom:0;display:flex;will-change:transform}
+.dpm-it{flex:none;width:84px;display:grid;justify-items:center;align-content:center;gap:2px;transition:opacity .4s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.dpm-it .dpm-av{width:60px;height:72px;margin:0}
+.dpm-it .dpm-av .avatar{width:52px;height:66px}
+.dpm-it b{font-size:12px;color:#fff;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dpm-mira{position:absolute;left:50%;top:6px;bottom:6px;width:84px;margin-left:-42px;border-radius:14px;border:2px solid #FFD75E;box-shadow:0 0 0 3px rgba(255,215,94,.25),0 0 18px rgba(255,215,94,.45);pointer-events:none}
+.dpm-reel.parou .dpm-it:not(.alvo){opacity:.3}
+.dpm-reel.parou .dpm-it.alvo{transform:scale(1.14)}
+.dpm-reel.parou .dpm-mira{animation:dpm-mira 1s ease-out 2}
+@keyframes dpm-mira{0%{box-shadow:0 0 0 3px rgba(255,215,94,.25),0 0 18px rgba(255,215,94,.45)}50%{box-shadow:0 0 0 10px rgba(255,215,94,.15),0 0 34px rgba(255,215,94,.9)}100%{box-shadow:0 0 0 3px rgba(255,215,94,.25),0 0 18px rgba(255,215,94,.45)}}
+.dpm-revela{color:#6A6690 !important}
+.dpm-revela.on{color:#2B2580 !important}
+.dpm-rol{position:relative}
+.dp-cutuca{width:100%;min-height:44px}
+.dpe-tx{margin:0 0 10px;font-size:14px;color:#3B3670}
+.dpe-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dpe-it{display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:#fff;border:1.5px solid #E2D3F5;cursor:pointer;color:#2B2580;font:inherit}
+.dpe-it:hover,.dpe-it:focus-visible{border-color:#2B2580}
+.dpe-it b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dpe-av{width:52px;height:62px;display:grid;place-items:center}.dpe-av .avatar{width:48px;height:58px}
+.dp-master{display:grid;gap:6px;justify-items:center;text-align:center}
+.dp-master small{font-size:12px;color:var(--muted)}
+.dpc{display:grid;gap:10px;justify-items:center;text-align:center}
+.dpc p{margin:0;font-size:15px;line-height:1.45;color:#3B3670}
+.dpc-av{position:relative;width:90px;height:104px;display:grid;place-items:center}
+.dpc-av .avatar{width:78px;height:96px}
+.dpc-dedo{position:absolute;left:-30px;top:40px;font-size:34px;animation:dpc-cut .6s ease-in-out 4}
+@keyframes dpc-cut{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+.dpc .btn-row{display:flex;gap:8px;width:100%}.dpc .btn-row .btn{flex:1}
+.dpm-q{display:grid;place-items:center;font:900 34px/1 Barlow,sans-serif;color:#2B2580;border-radius:50%;background:#EEEAFB;width:58px;height:58px;margin:7px 3px}
+.dpm-rol.tic .dpm-av{animation:dpm-tic .12s ease-out}
+@keyframes dpm-tic{0%{transform:translateY(-6px) scale(.92);opacity:.6}100%{transform:none;opacity:1}}
+.dpm-brilho{position:absolute;left:50%;top:38px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,206,64,.55) 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.dpm-rol.parou .dpm-brilho{animation:dpm-raios 2.4s ease-out forwards}
+.dpm-rol.parou .dpm-av{position:relative;animation:dpm-pop .55s cubic-bezier(.2,1.6,.4,1)}
+.dpm-rol.parou b{color:#2B2580}
+@keyframes dpm-raios{0%{opacity:0;transform:scale(.3) rotate(0)}25%{opacity:1}100%{opacity:.0;transform:scale(1.25) rotate(90deg)}}
+@keyframes dpm-pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.dpm-revela{margin:0;min-height:22px;font-size:15px}
+.dpm-revela.on{font-size:17px;animation:dpm-pop .5s cubic-bezier(.2,1.6,.4,1)}
+.rk3-per{position:relative}
+html body .rk3-per .rk3-info,.rk3-info{margin-left:auto !important;flex:none !important;width:34px;height:34px;padding:0 !important;align-self:center;border-radius:50% !important;min-width:34px !important;max-width:34px !important;height:34px !important;border:1.5px solid rgba(255,255,255,.8) !important;background:transparent !important;color:#fff !important;font:italic 900 17px/1 Georgia,serif !important;box-shadow:none !important;margin-right:6px !important}
+.dpr{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;text-align:left}
+.dpr li{display:flex;gap:10px;align-items:flex-start}
+.dpr li span{flex:none;width:30px;font-size:20px;text-align:center}
+.dpr li p{margin:0;font-size:14px;line-height:1.45;color:#3B3670}
+</style>
+<style>
+/* topo fixo abaixo da barra de status do iPhone (não some ao rolar) */
+.topbar{top:env(safe-area-inset-top,0px) !important}
+.topbar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:#6C6EC0;pointer-events:none}
+.tr-topo{top:calc(env(safe-area-inset-top,0px) + var(--topo-h,64px) - 2px) !important}
+.v4-hud{top:env(safe-area-inset-top,0px) !important}
+/* janelas: o título e o X nunca passam para baixo da barra de status */
+.modal-bg.gm-bg{padding-top:calc(34px + env(safe-area-inset-top,0px)) !important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important}
+.modal.gm{max-height:calc(100dvh - 60px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important}
+.modal:not(.gm){max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px)) !important}
+/* mapa: os outros jogadores da sala */
+.tr-outros{position:absolute;inset:0;pointer-events:none;z-index:2}
+.tr-outro{position:absolute;transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 20px + var(--dy,0px)));pointer-events:auto;cursor:pointer;display:grid;justify-items:center;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.tr-outro .avatar{width:38px;height:50px;display:block}
+.tr-outro small{margin-top:-2px;padding:1px 6px;border-radius:99px;background:rgba(20,17,60,.75);color:#fff;font:800 10px/1.3 Barlow,sans-serif;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
+.tr-outro.pq .avatar,.tr-profeta.pq .avatar{width:26px;height:34px}
+.tr-profeta{transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 20px + var(--dy,0px)))}
+.tr-profeta.pq{z-index:4}
+/* mural: comentários das reflexões */
+html body .post-reacoes .reacao.com.on:not(#zz1):not(#zz2){background:#fff !important;color:#2B2580 !important;border-color:#fff !important}
+.com-area{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:8px}
+.com-vazio{margin:0;font-size:13px;opacity:.8}
+.com{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start}
+.com-av{width:30px;height:38px;display:grid;place-items:center;cursor:pointer}
+.com-av .avatar{width:28px;height:36px}
+.com-bx{min-width:0;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.com-cab{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.com-cab b{font-size:13px}.com-cab small{font-size:11px;opacity:.7}
+.com-bx p{margin:2px 0 0;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.com-x{border:0;background:transparent;color:inherit;opacity:.6;font-size:13px;padding:6px;cursor:pointer}
+.com-form{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:end}
+html body .com-form textarea{font-family:inherit !important;resize:none;min-height:44px !important;max-height:140px;padding:10px 12px !important;border-radius:14px !important;font-size:15px !important;line-height:1.35 !important}
+.com-form .com-env{padding:9px 14px !important;min-height:40px;font-size:14px !important}
+</style>
+<style>
 .cp.cp-breve .cp-pe{display:flex;justify-content:center;align-items:center}
 .cp.cp-breve.trancada{filter:none}
 .cp-breve-tx .ij{flex:none;width:calc(24*var(--u)) !important;height:calc(24*var(--u)) !important;min-width:0;min-height:0;margin-right:calc(8*var(--u))}
@@ -7665,6 +7816,16 @@ function dbFirebase(){
     /* uma reação por pessoa: põe a nova (ou nenhuma, tipo = null) e tira das outras, numa gravação só */
     async trocarReacao(id, tipo, uid){ const FV = firebase.firestore.FieldValue, up = {}; REACOES.forEach(([t]) => { up["reacoes." + t] = t === tipo ? FV.arrayUnion(uid) : FV.arrayRemove(uid); }); await col("mural").doc(id).update(up); },
     async excluirPost(id){ await col("mural").doc(id).delete(); },
+    /* comentários das reflexões: mural/{post}/comentarios/{id}; o post guarda só a contagem (ncom) */
+    async comentarios(postId){ return lista(col("mural").doc(postId).collection("comentarios")); },
+    async comentar(postId, dados){ const r = await col("mural").doc(postId).collection("comentarios").add(dados); try{ await col("mural").doc(postId).update({ ncom: firebase.firestore.FieldValue.increment(1) }); }catch(e){} return r.id; },
+    async apagarComentario(postId, id){ await col("mural").doc(postId).collection("comentarios").doc(id).delete(); try{ await col("mural").doc(postId).update({ ncom: firebase.firestore.FieldValue.increment(-1) }); }catch(e){} },
+    /* cutucadas da dupla: id = dia_de_para (só pode criar, uma por dia) */
+    async cutucar(c){ await col("cutucadas").doc(c.id).set(c); },
+    async cutucadasPara(uid, dia){ return lista(col("cutucadas").where("para","==",uid).where("dia","==",dia)); },
+    /* escolha de dupla (quem ficou sem dupla): id = sala_dia_uid (uma por dia por pessoa) */
+    async escolherDupla(id, e){ await col("duplasEscolha").doc(id).set(e); },
+    async escolhasDeDupla(salaId, dia){ return lista(col("duplasEscolha").where("salaId","==",salaId).where("dia","==",dia)); },
     // Progresso de um quiz em andamento (uma resposta de cada vez)
     async listarProgresso(uid){ return lista(col("progresso").where("uid","==",uid)); },
     async progressoDaLicao(uid, licaoId){ return lista(col("progresso").where("uid","==",uid).where("licaoId","==",licaoId)); },
@@ -7823,6 +7984,13 @@ function dbLocal(){
     async trocarReacao(id, tipo, uid){ const d = ler(), p = (d.mural||{})[id]; if(!p) throw err("not-found","Publicação não encontrada."); p.reacoes = p.reacoes || {};
       REACOES.forEach(([t]) => { const l = (p.reacoes[t] || []).filter(x => x !== uid); if(t === tipo) l.push(uid); if(l.length || p.reacoes[t]) p.reacoes[t] = l; }); gravar(d); },
     async excluirPost(id){ const d = ler(); if(d.mural) delete d.mural[id]; gravar(d); },
+    async comentarios(postId){ const d = ler(), c = (d.coms || {})[postId] || {}; return Object.keys(c).map(k => Object.assign({ id: k }, c[k])); },
+    async comentar(postId, dados){ const d = ler(); d.coms = d.coms || {}; const c = d.coms[postId] = d.coms[postId] || {}, id = "c" + Date.now().toString(36); c[id] = dados; const p = (d.mural || {})[postId]; if(p) p.ncom = (p.ncom || 0) + 1; gravar(d); return id; },
+    async apagarComentario(postId, id){ const d = ler(); if(d.coms && d.coms[postId]) delete d.coms[postId][id]; const p = (d.mural || {})[postId]; if(p) p.ncom = Math.max(0, (p.ncom || 0) - 1); gravar(d); },
+    async cutucar(c){ const d = ler(); d.cut = d.cut || {}; if(d.cut[c.id]) throw { code: "permission-denied" }; d.cut[c.id] = c; gravar(d); },
+    async cutucadasPara(uid, dia){ const d = ler(); return Object.values(d.cut || {}).filter(c => c.para === uid && c.dia === dia); },
+    async escolherDupla(id, e){ const d = ler(); d.dpEsc = d.dpEsc || {}; if(d.dpEsc[id]) throw { code: "permission-denied" }; d.dpEsc[id] = e; gravar(d); },
+    async escolhasDeDupla(salaId, dia){ const d = ler(); return Object.values(d.dpEsc || {}).filter(e => e.salaId === salaId && e.dia === dia); },
     async listarProgresso(uid){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid); },
     async progressoDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId===licaoId); },
     async anotacoesDaLicao(uid, licaoId){ const d = ler(); return Object.values(d.progresso||{}).filter(p=>p.uid===uid && p.licaoId==="nota-"+licaoId); },
@@ -8460,7 +8628,10 @@ function nav(tab){
   tabAtual = tab; atualizarCasca(); window.scrollTo(0,0);
   if(typeof carregarNotificacoes === "function") carregarNotificacoes();        // confere reações novas (no máximo a cada 90 s)
   if(typeof conferirDesafios === "function" && Date.now() - desafiosEm > 3 * MIN) conferirDesafios().catch(()=>{});      // e desafios (no máximo a cada 3 min)
-  if(typeof conferirTrocas === "function") conferirTrocas();                    // e propostas de troca de figurinha (no máximo a cada 3 min)
+  if(typeof conferirTrocas === "function") conferirTrocas();
+  if(typeof duplaConferirPremio === "function") setTimeout(duplaConferirPremio, 1500);          // e o prêmio das duplas dos dias que já acabaram (no máximo a cada 10 min)
+  if(typeof duplaAvisoDoDia === "function") duplaAvisoDoDia();          // e, uma vez por dia, qual é a dupla de hoje
+  if(typeof duplaConferirCutucadas === "function") duplaConferirCutucadas();          // e se a dupla me cutucou                    // e propostas de troca de figurinha (no máximo a cada 3 min)
   setTimeout(() => conferirVersao(false), 400);                                 // e se subiu versão nova do jogo (no máximo a cada 2 min)
   ({ inicio: telaInicio, estudar: telaEstudar, quiz: telaQuiz, ranking: telaRanking, missoes: () => telaMissoes(), salas: telaSalas, mural: telaMuralSalas, conta: telaConta, admin: telaAdmin, loja: telaLoja, album: () => abrirAlbuns(), jogos: () => telaJogos() }[tab] || telaInicio)();
 }
@@ -15016,6 +15187,33 @@ function desenharMapa(G, feitas){
   return { svg, placas, zAtual, rotulos };
 }
 
+/* Mapa das missões: os outros jogadores da sala também aparecem, cada um na casa em que está.
+   Casa com mais de um personagem (contando você): todos ficam menores, lado a lado. Tocar abre o perfil. */
+async function mapaOutros(M, N, pts, portao, alvoEu){
+  const el = $("trilha"); if(!el || !usuario) return;
+  let s = salaAtual(); if(!s || s.global || s.vazia) s = (SALAS || []).find(x => !x.global && !x.vazia); if(!s) return;
+  let ids = [];
+  try{ await membrosAtivos(s); ids = ((membrosCache[s.id] || {}).lista || []).filter(m => !m.status || m.status === "ativo").map(m => m.uid).filter(id => id && id !== usuario.uid); }catch(e){ return; }
+  const us = (await Promise.all([...new Set(ids)].slice(0, 80).map(id => DB.getUsuario(id).then(u => u && Object.assign({ uid: id }, u)).catch(() => null)))).filter(Boolean);
+  if(!document.body.contains(el) || !$("trProfeta")) return;
+  const grupos = {};
+  us.forEach(u => { const n = Math.min(MISSOES.length, Math.max(0, +u.missoes || 0)); if(n < M.ini) return; const k = n >= M.ini + N ? N + 1 : n - M.ini; (grupos[k] = grupos[k] || []).push(u); });
+  (grupos[alvoEu] = grupos[alvoEu] || []).unshift(null);          // null = você
+  const pos = k => k > N ? { x: portao.x, y: portao.y } : pts[k];
+  let h = "";
+  Object.keys(grupos).forEach(kk => {
+    const k = +kk, g = grupos[k], c = g.length, p = pos(k); if(!p) return;
+    const pq = c > 1, porLinha = Math.min(c, 5), passo = 24;
+    g.forEach((u, i) => {
+      const lin = Math.floor(i / porLinha), col = i % porLinha, naLinha = Math.min(porLinha, c - lin * porLinha);
+      const dx = pq ? (col - (naLinha - 1) / 2) * passo : 0, dy = pq ? -lin * 30 : 0;
+      if(u === null){ const b = $("trProfeta"); if(b){ b.classList.toggle("pq", pq); b.style.setProperty("--dx", dx + "px"); b.style.setProperty("--dy", dy + "px"); } return; }
+      const nv = +u.nivel || nivelDe(+u.missoes || 0), nome = u.nome || "Jogador";
+      h += `<span class="tr-outro ${pq ? "pq" : ""}" role="button" tabindex="0" style="left:${p.x.toFixed(1)}px;top:${p.y}px;--dx:${dx}px;--dy:${dy}px" data-perfil="${esc(u.uid)}" data-nome="${esc(nome)}" data-boneco="${esc(u.profeta || "")}" data-nivel="${nv}" title="${esc(nome)}" aria-label="${esc(nome)}: ver perfil">${avatarSVG(personagemDe(u.profeta, nv), null, nv)}${pq ? "" : `<small>${esc(String(nome).split(" ")[0])}</small>`}</span>`;
+    });
+  });
+  const cam = document.createElement("div"); cam.className = "tr-outros"; cam.innerHTML = h; el.appendChild(cam);
+}
 /* ---------- As telas ---------- */
 let missoesVista = "atual", mapaAberto = -1;          // "mapas": a lista de mapas (pelo menu); senão, o mapa aberto
 function mapaEmAndamento(){ return mapaDaCasa(Math.min(TOTAL_CASAS, missoesFeitas() + 1)); }
@@ -15122,6 +15320,7 @@ function telaMapa(mi, vindoDe){
     setTimeout(passo, 500);
   }
   el.querySelectorAll("[data-ms]").forEach(b => b.onclick = () => modalMissao(+b.dataset.ms));
+  mapaOutros(M, N, pts, portao, alvo).catch(e => console.warn("mapa: outros jogadores", e));          // e os outros jogadores da sala
 }
 
 /* ============================================================
@@ -15365,14 +15564,24 @@ async function telaMural(focoId){
     const corpo = $("muCorpo"); if(!corpo || salaAtual().id !== sala.id) return;
     if(!posts.length){ corpo.innerHTML = `<section class="panel"><p class="vazio">O mural desta sala ainda está vazio. Seja o primeiro: compartilhe uma reflexão sobre a lição!</p></section>`; return; }
     let aberto = null;                                           // publicação com o seletor de reações aberto
+    let comAberto = null; const comCache = {}, COM_MAX = 300;          // reflexão com os comentários abertos; comentários já lidos
+    const podeApagarCom = (p, c) => c.uid === eu || p.uid === eu || ehMaster() || ehDonoSala(sala) || ehAdminSala(sala);
+    const htmlComentarios = p => { const l = comCache[p.id];
+      return `<div class="com-area">${l === undefined ? `<p class="com-vazio">Carregando os comentários…</p>` : l === null ? `<p class="com-vazio">Não foi possível carregar os comentários.</p>` : !l.length ? `<p class="com-vazio">Ninguém comentou ainda. Seja o primeiro!</p>`
+        : l.map(c => { const nv = c.uid === eu ? meuNivel() : (+c.nivel || 0); return `<div class="com"><span class="com-av" role="button" tabindex="0" data-perfil="${esc(c.uid)}" data-nome="${esc(c.nome || "")}" data-boneco="${esc(c.profeta || "")}" data-nivel="${nv}">${avatarSVG(personagemDe(c.profeta, nv), null, nv)}</span>
+            <div class="com-bx"><div class="com-cab"><b>${esc(c.nome || "?")}${c.uid === eu ? " (você)" : ""}</b><small>${haQuanto(c.quando || 0)}</small></div><p>${esc(c.texto || "")}</p></div>
+            ${podeApagarCom(p, c) ? `<button type="button" class="com-x" data-com-apagar="${esc(c.id)}" aria-label="Apagar comentário">✕</button>` : ""}</div>`; }).join("")}
+        <form class="com-form" data-com-form><span class="com-av">${meuAvatar()}</span><textarea rows="1" maxlength="${COM_MAX}" placeholder="Comentar…" aria-label="Escreva um comentário"></textarea><button type="submit" class="btn btn-main com-env" aria-label="Enviar comentário">Enviar</button></form></div>`; };
+    const carregarComentarios = async p => { try{ comCache[p.id] = (await DB.comentarios(p.id)).sort((a, b) => (a.quando || 0) - (b.quando || 0)); }catch(e){ comCache[p.id] = null; } if(comAberto === p.id && document.body.contains(corpo)) desenhar(); };
     const desenhar = () => {
       corpo.innerHTML = `<div class="mural">${posts.map(p => { const rc = p.reacoes || {};
         return `<article class="post ${p.uid === eu ? "meu" : ""} ${p.id === focoId ? "foco" : ""}" data-post="${esc(p.id)}">
           <div class="post-top"><div class="em">${p.tipo === "ranking" ? logoIcone() : avatarSVG(personagemDe(p.profeta, p.uid === eu ? meuNivel() : p.nivel), null, p.uid === eu ? meuNivel() : p.nivel)}</div><div class="info"><strong>${esc(p.nome || "?")}${p.uid === eu ? " (você)" : ""}</strong><span>${haQuanto(p.quando || 0)}${p.tipo === "reflexao" ? " · reflexão da lição" : p.tipo === "ranking" ? " · publicado pelo jogo" : ""}</span></div>${p.uid === eu || ehMaster() || ehDonoSala(sala) || ehAdminSala(sala) ? `<button class="post-x" data-apagar="${esc(p.id)}" aria-label="Apagar publicação">✕</button>` : ""}</div>
           ${p.tipo === "ranking" && typeof htmlCorpoRanking === "function" ? htmlCorpoRanking(p) : p.tipo === "reflexao" ? `<p class="fd-texto">${esc(p.texto || "")}</p><button type="button" class="fd-licao" data-lic="${esc(p.licaoId || "")}" data-data="${esc(p.data || "")}"><span aria-hidden="true">📖</span><span>${esc(p.titulo)}</span><i aria-hidden="true">›</i></button>`
             : `<div class="post-corpo">${p.tipo === "personagem" && acharProfeta(p.ref) ? `<div class="ic pers">${avatarSVG(p.ref)}</div>` : `<div class="ic">${esc(p.ic || "✨")}</div>`}<div><b>${esc(p.titulo)}</b>${p.texto ? `<span>${esc(p.texto)}</span>` : ""}</div></div>`}
-          <div class="post-reacoes">${REACOES.filter(([k]) => (rc[k] || []).length).map(([k, ic, nome]) => { const l = rc[k], on = l.includes(eu); return `<button type="button" class="reacao ${on ? "on" : ""}" data-reagir="${k}" aria-pressed="${on}" aria-label="${nome}: ${l.length}" title="${nome}"><span>${ic}</span><b>${l.length}</b></button>`; }).join("")}<button type="button" class="reacao mais" data-reagir-abrir aria-expanded="${aberto === p.id}" aria-label="Reagir"><span>${aberto === p.id ? "✕" : "🙂"}</span>${aberto === p.id ? "Fechar" : "Reagir"}</button></div>
+          <div class="post-reacoes">${REACOES.filter(([k]) => (rc[k] || []).length).map(([k, ic, nome]) => { const l = rc[k], on = l.includes(eu); return `<button type="button" class="reacao ${on ? "on" : ""}" data-reagir="${k}" aria-pressed="${on}" aria-label="${nome}: ${l.length}" title="${nome}"><span>${ic}</span><b>${l.length}</b></button>`; }).join("")}<button type="button" class="reacao mais" data-reagir-abrir aria-expanded="${aberto === p.id}" aria-label="Reagir"><span>${aberto === p.id ? "✕" : "🙂"}</span>${aberto === p.id ? "Fechar" : "Reagir"}</button>${p.tipo === "reflexao" ? `<button type="button" class="reacao com ${comAberto === p.id ? "on" : ""}" data-com-abrir aria-expanded="${comAberto === p.id}" aria-label="Comentários${p.ncom ? ": " + p.ncom : ""}"><span>💬</span>${p.ncom ? `<b>${p.ncom}</b>` : "Comentar"}</button>` : ""}</div>
           ${aberto === p.id ? `<div class="reacao-menu" role="group" aria-label="Escolha uma reação">${REACOES.map(([k, ic, nome]) => `<button type="button" class="${(rc[k] || []).includes(eu) ? "on" : ""}" data-reagir="${k}" aria-pressed="${(rc[k] || []).includes(eu)}"><span>${ic}</span><em>${nome}</em></button>`).join("")}</div>` : ""}
+          ${p.tipo === "reflexao" && comAberto === p.id ? htmlComentarios(p) : ""}
         </article>`; }).join("")}</div>`;
       corpo.querySelectorAll("[data-reagir]").forEach(b => b.onclick = async () => {
         const id = b.closest("[data-post]").dataset.post, p = posts.find(x => x.id === id), k = b.dataset.reagir;
@@ -15389,6 +15598,24 @@ async function telaMural(focoId){
       });
       corpo.querySelectorAll("[data-lic]").forEach(b => b.onclick = () => abrirDiaDaReflexao(b.dataset.lic, b.dataset.data));
       corpo.querySelectorAll("[data-reagir-abrir]").forEach(b => b.onclick = () => { const id = b.closest("[data-post]").dataset.post; aberto = aberto === id ? null : id; desenhar(); });
+      /* comentários (só reflexões) */
+      corpo.querySelectorAll("[data-com-abrir]").forEach(b => b.onclick = () => { const id = b.closest("[data-post]").dataset.post, p = posts.find(x => x.id === id); tocar("toque");
+        comAberto = comAberto === id ? null : id; desenhar(); if(comAberto && p){ carregarComentarios(p); const tx = corpo.querySelector("[data-com-form] textarea"); if(tx && !(p.ncom > 0)) tx.focus(); } });
+      corpo.querySelectorAll("[data-com-form]").forEach(f => {
+        const tx = f.querySelector("textarea"), ajusta = () => { tx.style.height = "auto"; tx.style.height = Math.min(140, tx.scrollHeight) + "px"; }; tx.oninput = ajusta;
+        f.onsubmit = async ev => { ev.preventDefault(); const texto = tx.value.trim().slice(0, COM_MAX); if(!texto) return tx.focus();
+          const id = f.closest("[data-post]").dataset.post, p = posts.find(x => x.id === id); if(!p || p.tipo !== "reflexao") return;
+          const btn = f.querySelector("button"); btn.disabled = true; tx.disabled = true;
+          const c = { uid: eu, nome: (perfil && perfil.nome) || "", profeta: meuBoneco(), nivel: meuNivel(), texto, quando: Date.now(), salaId: p.salaId || sala.id };
+          try{ const cid = await DB.comentar(id, c); (comCache[id] = comCache[id] || []).push(Object.assign({ id: cid }, c)); p.ncom = (p.ncom || 0) + 1; tocar("certo"); desenhar(); }
+          catch(e){ btn.disabled = false; tx.disabled = false; aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Os comentários ainda não estão liberados no servidor. Avise o administrador." : erroMsg(e)); }
+        };
+      });
+      corpo.querySelectorAll("[data-com-apagar]").forEach(b => b.onclick = async () => {
+        const id = b.closest("[data-post]").dataset.post, cid = b.dataset.comApagar, p = posts.find(x => x.id === id);
+        if(!(await confirmar("Apagar comentário", "Apagar este comentário?", "Apagar", "btn-warn"))) return;
+        try{ await DB.apagarComentario(id, cid); comCache[id] = (comCache[id] || []).filter(c => c.id !== cid); if(p) p.ncom = Math.max(0, (p.ncom || 0) - 1); desenhar(); }catch(e){ aviso(erroMsg(e)); }
+      });
       corpo.querySelectorAll("[data-apagar]").forEach(b => b.onclick = async () => {
         if(!(await confirmar("Apagar publicação", "Apagar esta publicação do mural?", "Apagar", "btn-warn"))) return;
         try{ await DB.excluirPost(b.dataset.apagar); posts.splice(posts.findIndex(x => x.id === b.dataset.apagar), 1); if(posts.length) desenhar(); else telaMural(); }catch(e){ aviso(erroMsg(e)); }
@@ -20512,18 +20739,292 @@ async function telaRanking(){
   }
   return telaRankingPontos();
 }
+/* ============================================================
+   DUPLAS DO DIA
+   - Em cada sala (a global não tem), as duplas são sorteadas todo dia, à meia-noite.
+   - Entram no sorteio os membros ativos que já estavam na sala antes do dia começar; quem entra depois
+     espera o sorteio do dia seguinte. Número ímpar: um fica sem dupla naquele dia.
+   - O sorteio é fixo (a mesma semente "dupla|sala|dia" para todos os aparelhos): não grava nada no Firebase.
+   - Pontos da dupla = soma dos pontos do quiz dos dois naquele dia (os mesmos do ranking do Dia).
+   - Prêmio no dia seguinte: 1ª dupla 50, 2ª 30, 3ª 20 moedas para CADA um (empate: todos ganham).
+     Só em sala com pelo menos DUPLA_MIN duplas e só dupla com pontos. Um prêmio por dia por jogador
+     (quem está em várias salas fica com a melhor colocação). Vale a partir de DUPLA_DESDE; confere até 7 dias para trás.
+   - O prêmio fica em perfil.minis.ganho["dupla|AAAA-MM-DD"] (entra no total de moedas como os prêmios dos jogos).
+   ============================================================ */
+const DUPLA_PREMIOS = [50, 30, 20], DUPLA_MIN = 4, DUPLA_DESDE = "2026-12-07";
+const duplaLicaoDoDia = dia => LICOES.find(l => l.dias && l.dias.some(d => d.data === dia)) || null;
+function duplaDiaMais(dia, n){ const d = new Date(dia + "T12:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function duplaDiaTexto(dia){ return dia === hoje() ? "hoje" : dia.slice(8, 10) + "/" + dia.slice(5, 7); }
+/* "refazer o sorteio" do master: a sala guarda duplaRefaz = { "AAAA-MM-DD": n } e o n entra na semente */
+const _dpRefaz = {};
+async function duplaRefazDe(s, dia, forcar){
+  const c = _dpRefaz[s.id];
+  if(forcar || !c || Date.now() - c.em > 60000){ try{ const f = await DB.getSala(s.id); _dpRefaz[s.id] = { em: Date.now(), v: (f && f.duplaRefaz) || {} }; }catch(e){ _dpRefaz[s.id] = { em: Date.now(), v: (c && c.v) || s.duplaRefaz || {} }; } }
+  return +(_dpRefaz[s.id].v[dia] || 0);
+}
+const _dpEsc = {};
+async function duplaEscolhasDe(s, dia, forcar){
+  const k = s.id + "|" + dia, c = _dpEsc[k];
+  if(!forcar && c && Date.now() - c.em < 30000) return c.v;
+  let v = c ? c.v : []; try{ v = await DB.escolhasDeDupla(s.id, dia); }catch(e){}
+  _dpEsc[k] = { em: Date.now(), v }; return v;
+}
+async function duplaEscolher(s, dia, par){
+  const e = { de: usuario.uid, par, dia, salaId: s.id, salaNome: s.nome || "", nome: (perfil && perfil.nome) || "", quando: Date.now() };
+  await DB.escolherDupla(s.id + "_" + dia + "_" + usuario.uid, e);
+  const k = s.id + "|" + dia; _dpEsc[k] = { em: Date.now(), v: ((_dpEsc[k] || {}).v || []).concat([e]) };
+}
+async function duplasDaSala(s, dia){
+  if(!s || s.global || s.vazia || !dia) return null;
+  await membrosAtivos(s); const c = membrosCache[s.id]; if(!c) return null;
+  const lista = (c.lista || []).filter(m => !m.status || m.status === "ativo");
+  /* quem entra no sorteio: fez o quiz pelo menos uma vez na lição anterior ou na atual (só até ontem, para o sorteio não mudar durante o dia) */
+  const L = duplaLicaoDoDia(dia), iL = L ? LICOES.indexOf(L) : -1, lics = iL < 0 ? [] : [LICOES[iL - 1], L].filter(Boolean);
+  const res = (await Promise.all(lics.map(l => resultadosDaSala(s, { licaoId: l.id }).catch(() => [])))).flat().filter(r => r.data < dia && lics.some(l => l.id === r.licaoId));
+  const vezes = {}; res.forEach(r => { vezes[r.uid] = (vezes[r.uid] || 0) + 1; });
+  const nonce = await duplaRefazDe(s, dia);
+  const ids = [...new Set(lista.map(m => m.uid))].filter(id => vezes[id] > 0).sort();
+  const fora = lista.map(m => m.uid).filter(id => !(vezes[id] > 0));
+  const rnd = albumRng("dupla|" + s.id + "|" + dia + (nonce ? "|" + nonce : ""));
+  for(let i = ids.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
+  let solo = null;
+  if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
+  const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
+  /* quem ficou sem dupla (o ímpar e quem não entrou no sorteio) pode escolher outra pessoa que também está sem dupla */
+  const livres = new Set([solo, ...fora].filter(Boolean)), escolhidas = [];
+  const esc = (await duplaEscolhasDe(s, dia)).sort((a, b) => (a.quando || 0) - (b.quando || 0));
+  esc.forEach(e => { if(livres.has(e.de) && livres.has(e.par) && e.de !== e.par){ pares.push([e.de, e.par]); escolhidas.push(e.de + "|" + e.par); livres.delete(e.de); livres.delete(e.par); } });
+  const foraLivre = fora.filter(id => livres.has(id)), soloLivre = solo && livres.has(solo) ? solo : null;
+  return { pares, solo: soloLivre, novos: foraLivre, fora: foraLivre, livres: [...livres], escolhidas, lista, nonce };
+}
+async function duplasRanking(s, dia){
+  const d = await duplasDaSala(s, dia), L = duplaLicaoDoDia(dia); if(!d) return null;
+  const res = L ? (await resultadosDaSala(s, { licaoId: L.id })).filter(r => r.licaoId === L.id && r.data === dia) : [];
+  const t = {}; res.forEach(r => { t[r.uid] = (t[r.uid] || 0) + (r.pts || 0); });
+  const lst = d.pares.map(([a, b]) => ({ a, b, pa: t[a] || 0, pb: t[b] || 0, p: (t[a] || 0) + (t[b] || 0) })).sort((x, y) => y.p - x.p);
+  let pos = 0, ant = null; lst.forEach((x, i) => { if(x.p !== ant){ pos = i + 1; ant = x.p; } x.pos = pos; });
+  return Object.assign(d, { lst, t, res });          // (d.nonce: quantas vezes o master refez o sorteio do dia)
+}
+function duplaModalRegras(){
+  modal("Como funcionam as duplas", `<ul class="dpr">
+    <li><span>🎲</span><p>Todo dia, à meia-noite, o jogo <b>sorteia as duplas</b> de cada sala.</p></li>
+    <li><span>🤝</span><p>Os <b>pontos do quiz do dia</b> dos dois se somam.</p></li>
+    <li><span>🏆</span><p>No dia seguinte, cada um da <b>1ª dupla</b> ganha <b>+${DUPLA_PREMIOS[0]}</b> moedas, da 2ª <b>+${DUPLA_PREMIOS[1]}</b> e da 3ª <b>+${DUPLA_PREMIOS[2]}</b>. Empatou, todos ganham.</p></li>
+    <li><span>👥</span><p>O prêmio vale em salas com pelo menos <b>${DUPLA_MIN} duplas</b> (${DUPLA_MIN * 2} jogadores). Quem está em várias salas ganha um prêmio por dia, o da melhor colocação.</p></li>
+    <li><span>1️⃣</span><p>Se o número de jogadores do sorteio for ímpar, um fica sem dupla naquele dia.</p></li>
+    <li><span>🌎</span><p>A sala global não tem duplas.</p></li></ul>
+    <div class="btn-row uma"><button type="button" class="btn btn-main" id="dprOk">Entendi</button></div>`, (m, fechar) => { m.querySelector("#dprOk").onclick = fechar; });
+}
+/* CUTUCAR a dupla: grava cutucadas/{dia_de_para} (uma por dia por dupla); quem foi cutucado vê um aviso ao abrir o app */
+const duplaJaCutuquei = par => (lsGet(KEY + ":cutuquei:" + (usuario && usuario.uid), {}) || {})[hoje() + "|" + par] === 1;
+async function duplaCutucar(sala, par, nomePar, btn){
+  const hj = hoje(), id = hj + "_" + usuario.uid + "_" + par;
+  if(btn) btn.disabled = true; tocar("toque");
+  try{
+    await DB.cutucar({ id, de: usuario.uid, para: par, dia: hj, salaId: sala.id, salaNome: sala.nome || "", nome: (perfil && perfil.nome) || "", profeta: meuBoneco(), nivel: meuNivel(), quando: Date.now() });
+    const k = KEY + ":cutuquei:" + usuario.uid, m = lsGet(k, {}) || {}; m[hj + "|" + par] = 1; Object.keys(m).forEach(x => { if(x.slice(0, 10) < duplaDiaMais(hj, -3)) delete m[x]; }); lsSet(k, m);
+    if(btn){ btn.className = "btn btn-ghost dp-cutuca"; btn.textContent = `👉 Você já cutucou ${String(nomePar).split(" ")[0]} hoje`; }
+    aviso(`Você cutucou ${String(nomePar).split(" ")[0]}! Quando abrir o app, vai aparecer um aviso.`);
+  }catch(e){
+    if(btn) btn.disabled = false;
+    aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Não deu para cutucar: ou você já cutucou hoje, ou o cutucão ainda não foi liberado no servidor." : erroMsg(e));
+  }
+}
+let _dpCutEm = 0, _dpCutTentando = false;
+async function duplaConferirCutucadas(){
+  if(!usuario || !perfil || _dpCutTentando || Date.now() - _dpCutEm < 3 * 60000) return;
+  _dpCutEm = Date.now();
+  const hj = hoje(), visto = lsGet(KEY + ":cutVisto:" + usuario.uid, {}) || {};
+  let l = []; try{ l = (await DB.cutucadasPara(usuario.uid, hj)).filter(c => !visto[c.id]); }catch(e){ return; }
+  if(!l.length) return;
+  const marcar = () => { const v = lsGet(KEY + ":cutVisto:" + usuario.uid, {}) || {}; l.forEach(c => v[c.id] = 1); Object.keys(v).forEach(x => { if(x.slice(0, 10) < duplaDiaMais(hj, -3)) delete v[x]; }); lsSet(KEY + ":cutVisto:" + usuario.uid, v); };
+  if(Object.keys(RES).some(k => k.endsWith("|" + hj))){ marcar(); return; }          // já fez o quiz de hoje: nem precisa avisar
+  _dpCutTentando = true;
+  const tentar = n => {
+    if(document.querySelector(".modal-bg, .tutorial, .cd, #cargaBarra, .dica-nav, .mg-caixa, #mjTela") || tabAtual === "quiz"){ if(n < 120) setTimeout(() => tentar(n + 1), 1000); else _dpCutTentando = false; return; }
+    _dpCutTentando = false; marcar();
+    const c = l[l.length - 1], nm = String(c.nome || "Sua dupla").split(" ")[0], nv = +c.nivel || 0;
+    tocar("subiu");
+    modal("Cutucada!", `<div class="dpc"><div class="dpc-av">${avatarSVG(personagemDe(c.profeta, nv), null, nv)}<span class="dpc-dedo" aria-hidden="true">👉</span></div>
+      <p><b>${esc(nm)}</b> te cutucou! ${l.length > 1 ? `(${l.length} vezes) ` : ""}Vocês são dupla hoje${c.salaNome ? ` na sala <b>${esc(c.salaNome)}</b>` : ""}.</p>
+      <p>Faça o quiz de hoje para somar pontos na dupla!</p>
+      <div class="btn-row"><button type="button" class="btn btn-ghost" id="dpcDepois">Depois</button><button type="button" class="btn btn-main" id="dpcQuiz">Fazer o quiz</button></div></div>`,
+      (m, fechar) => { m.querySelector("#dpcDepois").onclick = fechar; m.querySelector("#dpcQuiz").onclick = () => { fechar(); estudoVista = "livros"; nav("estudar"); }; });
+  };
+  setTimeout(() => tentar(0), 800);
+}
+const duplaPremioDe = (R, x) => R.lst.length >= DUPLA_MIN && x.p > 0 && x.pos <= 3 ? DUPLA_PREMIOS[x.pos - 1] : 0;
+/* a tela "Duplas" do Ranking */
+async function rkDuplasCorpo(sala, lic){
+  const vivo = () => $("rkCorpo") && rkPeriodo === "duplas" && tabAtual === "ranking" && salaAtual().id === sala.id;
+  { const bi = $("rkDpInfo"); if(bi) bi.onclick = () => { tocar("toque"); duplaModalRegras(); }; }
+  if(!sala || sala.global || sala.vazia){ $("rkCorpo").innerHTML = `<section class="panel"><p class="vazio">As duplas são sorteadas dentro de cada sala da turma. A sala global não tem duplas: escolha a sua sala acima.</p></section>`; return; }
+  const dia = hoje(), R = await duplasRanking(sala, dia); if(!vivo()) return;
+  if(!R){ $("rkCorpo").innerHTML = `<section class="panel"><p class="vazio">Não foi possível montar as duplas agora.</p></section>`; return; }
+  const pessoas = pessoasDaSala(sala, R.res), eu = usuario.uid, hj = hoje();
+  const P = id => { const p = pessoas[id] || {}, m = R.lista.find(x => x.uid === id) || {}; return { uid: id, nome: p.nome && p.nome !== "?" ? p.nome : (m.nome || "Jogador"), profeta: p.profeta || m.profeta || "", nivel: p.nivel || m.nivel || 0 }; };
+  const primeiro = id => id === eu ? "Você" : String(P(id).nome).split(" ")[0];
+  const av = id => { const j = P(id); return `<span class="dp-av" role="button" tabindex="0" data-perfil="${esc(j.uid)}" data-nome="${esc(j.nome)}" data-boneco="${esc(j.profeta)}" data-nivel="${j.nivel}" aria-label="Ver o perfil de ${esc(j.nome)}">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`; };
+  const fezHoje = id => R.res.some(r => r.uid === id && r.data === hj);
+  const medalha = pos => pos <= 3 ? ["🥇", "🥈", "🥉"][pos - 1] : pos + "º";
+  const minha = R.lst.find(x => x.a === eu || x.b === eu);
+  let h = "";
+  if(minha){
+    const par = minha.a === eu ? minha.b : minha.a, pe = minha.a === eu ? minha.pa : minha.pb, pp = minha.a === eu ? minha.pb : minha.pa, v = duplaPremioDe(R, minha);
+    h += `<section class="panel dp-minha"><div class="dp-minha-cab"><span>Sua dupla de hoje</span><em>${minha.p > 0 ? (minha.pos <= 3 ? medalha(minha.pos) + " " : "") + minha.pos + "º lugar" : "sem pontos ainda"}</em></div>
+      <div class="dp-minha-par"><div class="dp-pess">${av(eu)}<b>Você</b><small>${fmt(pe)} pts</small></div><span class="dp-mais" aria-hidden="true">+</span><div class="dp-pess">${av(par)}<b>${esc(P(par).nome)}</b><small>${fmt(pp)} pts</small></div></div>
+      <div class="dp-total"><span>Total da dupla</span><b>${fmt(minha.p)}</b></div>
+      <p class="dp-hoje ${fezHoje(par) ? "ok" : ""}">${fezHoje(par) ? `✓ ${esc(primeiro(par))} já fez o quiz de hoje.` : `${esc(primeiro(par))} ainda não fez o quiz de hoje.`} ${fezHoje(eu) ? "" : "Falta você também!"}</p>
+      ${fezHoje(par) ? "" : duplaJaCutuquei(par) ? `<button type="button" class="btn btn-ghost dp-cutuca" disabled>👉 Você já cutucou ${esc(primeiro(par))} hoje</button>` : `<button type="button" class="btn btn-main dp-cutuca" id="dpCutucar" data-par="${esc(par)}">👉 Cutucar ${esc(primeiro(par))}</button>`}
+      ${v ? `<p class="dp-vale">Se o dia terminar assim, cada um ganha <b>+${v}</b> <i class="moeda" aria-hidden="true"></i></p>` : ""}</section>`;
+  } else if(R.livres.includes(eu)){
+    const outros = R.livres.filter(id => id !== eu);
+    h += `<section class="panel dp-minha dp-sem"><p>${R.solo === eu ? "Hoje o sorteio deixou você <b>sem dupla</b>." : "Hoje você ainda não tem dupla."} ${outros.length ? "Você pode escolher a sua dupla entre quem também está sem dupla:" : "No momento ninguém mais está sem dupla. Amanhã tem sorteio novo!"}</p>
+      ${outros.length ? `<button type="button" class="btn btn-main dp-cutuca" id="dpEscolher">🤝 Escolher minha dupla</button>` : ""}</section>`;
+  }
+  if(!R.lst.length) h += `<section class="panel"><p class="vazio">A sala ainda não tem jogadores suficientes para formar duplas.</p></section>`;
+  else {
+    h += `<section class="panel dp-lista-p"><ol class="dp-lista">${R.lst.map(x => { const v = duplaPremioDe(R, x), meu = x.a === eu || x.b === eu;
+      return `<li class="${meu ? "eu" : ""} ${x.p > 0 && x.pos <= 3 ? "p" + x.pos : ""}"><span class="dp-pos">${x.p > 0 ? medalha(x.pos) : "–"}</span><span class="dp-avs">${av(x.a)}${av(x.b)}</span>
+        <span class="dp-nomes"><b>${x.b === eu ? `Você e ${esc(primeiro(x.a))}` : `${esc(primeiro(x.a))} e ${esc(primeiro(x.b))}`}</b><small>${x.b === eu ? `${fmt(x.pb)} + ${fmt(x.pa)}` : `${fmt(x.pa)} + ${fmt(x.pb)}`}</small></span><span class="dp-pts"><b>${fmt(x.p)}</b>${v ? `<em>+${v}</em>` : ""}</span></li>`; }).join("")}</ol>
+      ${R.solo && R.solo !== eu ? `<p class="dp-nota">Sem dupla hoje: ${esc(P(R.solo).nome)}.</p>` : ""}
+      ${R.lst.length < DUPLA_MIN ? `<p class="dp-nota">O prêmio das duplas vale em salas com pelo menos ${DUPLA_MIN} duplas (${DUPLA_MIN * 2} jogadores). Chame mais gente para a sala!</p>` : ""}</section>`;
+  }
+  if(ehMaster()) h += `<section class="panel dp-master"><button type="button" class="btn btn-ghost" id="dpRefazer">🎲 Refazer o sorteio de hoje</button><small>Só o master vê este botão.${R.nonce ? ` Já refeito ${R.nonce}× hoje.` : ""}</small></section>`;
+  $("rkCorpo").innerHTML = h;
+  { const bc = $("dpCutucar"); if(bc) bc.onclick = () => duplaCutucar(sala, bc.dataset.par, P(bc.dataset.par).nome, bc); }
+  { const be = $("dpEscolher"); if(be) be.onclick = () => { tocar("toque");
+      const outros = R.livres.filter(id => id !== eu);
+      modal("Escolher dupla", `<p class="dpe-tx">Quem também está sem dupla hoje:</p><div class="dpe-lista">${outros.map(id => { const j = P(id);
+          return `<button type="button" class="dpe-it" data-esc="${esc(id)}"><span class="dpe-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span><b>${esc(j.nome)}</b></button>`; }).join("")}</div>`,
+        (m, fechar) => m.querySelectorAll("[data-esc]").forEach(b => b.onclick = async () => {
+          const id = b.dataset.esc, nome = P(id).nome;
+          if(!(await confirmar("Escolher dupla", `Formar dupla com ${nome} hoje? Não dá para trocar depois.`, "Formar dupla", "btn-main"))) return;
+          m.querySelectorAll("[data-esc]").forEach(x => x.disabled = true);
+          try{
+            const atual = await duplasDaSala(sala, dia).catch(() => null);
+            await duplaEscolhasDe(sala, dia, true); const de = await duplasDaSala(sala, dia);
+            if(!de || !de.livres.includes(id) || !de.livres.includes(eu)){ fechar(); aviso(`${String(nome).split(" ")[0]} já formou dupla com outra pessoa. Escolha outra!`); rkDuplasCorpo(sala, lic); return; }
+            await duplaEscolher(sala, dia, id); fechar(); tocar("subiu"); try{ confetes(); }catch(e){}
+            aviso(`Agora você e ${String(nome).split(" ")[0]} são dupla hoje!`); rkDuplasCorpo(sala, lic);
+          }catch(e){ m.querySelectorAll("[data-esc]").forEach(x => x.disabled = false); aviso(/permission|insufficient/i.test(String(e && (e.code || e.message))) ? "Não deu para escolher: ou você já escolheu hoje, ou a escolha ainda não foi liberada no servidor." : erroMsg(e)); }
+        }));
+    }; }
+  { const br = $("dpRefazer"); if(br) br.onclick = async () => {
+      if(!(await confirmar("Refazer o sorteio", `Sortear de novo as duplas de hoje da sala ${sala.nome}? Os pontos de hoje passam a contar para as duplas novas.`, "Sortear de novo", "btn-main"))) return;
+      br.disabled = true;
+      try{ const n = (await duplaRefazDe(sala, dia, true)) + 1; await DB.salvarSala(sala.id, { duplaRefaz: { [dia]: n } }); _dpRefaz[sala.id] = { em: Date.now(), v: Object.assign({}, (_dpRefaz[sala.id] || {}).v, { [dia]: n }) };
+        tocar("subiu"); aviso("Sorteio refeito! Quem abrir o app vai ver a dupla nova."); rkDuplasCorpo(sala, lic); }
+      catch(e){ br.disabled = false; aviso(erroMsg(e)); }
+    }; }
+  /* tocar no boneco abre o perfil (o clique em [data-perfil] já é tratado para a página inteira) */
+}
+/* prêmio das duplas dos dias que já acabaram (conferido pelo próprio jogador, uma vez por dia; olha até 7 dias para trás) */
+let _duplaConfEm = 0;
+async function duplaConferirPremio(){
+  try{
+    if(!usuario || !perfil || Date.now() - _duplaConfEm < 10 * 60000) return;
+    const m = mjDados(), hj = hoje(), dias = [];
+    for(let k = 7; k >= 1; k--){ const d = duplaDiaMais(hj, -k); if(d >= DUPLA_DESDE && m.ganho["dupla|" + d] == null && duplaLicaoDoDia(d)) dias.push(d); }
+    if(!dias.length) return;
+    const salas = (SALAS || []).filter(s => !s.global && !s.vazia); if(!salas.length) return;
+    _duplaConfEm = Date.now();
+    let mudou = false;
+    for(const dia of dias){
+      let melhor = 0, onde = null, pos = 0, falhou = false;
+      for(const s of salas){
+        const R = await duplasRanking(s, dia).catch(() => null); if(!R){ falhou = true; continue; }
+        const x = R.lst.find(x => x.a === usuario.uid || x.b === usuario.uid); if(!x) continue;
+        const v = duplaPremioDe(R, x); if(v > melhor){ melhor = v; onde = s; pos = x.pos; }
+      }
+      if((falhou && !melhor) || m.ganho["dupla|" + dia] != null) continue;          // tenta de novo mais tarde
+      m.ganho["dupla|" + dia] = melhor; mudou = true;          // 0 = conferido, sem prêmio
+      if(melhor) ganhouMoedas(melhor, `${pos}º lugar nas duplas de ${duplaDiaTexto(dia)} (sala ${onde.nome})`);
+    }
+    if(mudou) mjSalvar();
+  }catch(e){ console.warn("duplas", e); }
+}
+/* ao entrar (uma vez por dia): mostra qual é a dupla de hoje, em cada sala */
+let _duplaAvisoTentando = false;
+function duplaAvisoDoDia(){
+  if(_duplaAvisoTentando || !usuario || !perfil) return;
+  const hj = hoje(), chave = KEY + ":duplaVista:" + usuario.uid;
+  if(String(lsGet(chave, "")).split("|")[0] === hj && Date.now() - (duplaAvisoDoDia.em || 0) < 5 * 60000) return;          // já viu hoje: só confere de novo (se o master refez o sorteio) a cada 5 min
+  duplaAvisoDoDia.em = Date.now();
+  _duplaAvisoTentando = true;
+  const tentar = async n => {
+    const ocupado = tabAtual !== "inicio" || document.querySelector(".modal-bg, .tutorial, .cd, #cargaBarra, .dica-nav, .mg-caixa, #mjTela");
+    if(ocupado){ if(n < 90) setTimeout(() => tentar(n + 1), 1000); else _duplaAvisoTentando = false; return; }
+    try{
+      const salas = (SALAS || []).filter(s => !s.global && !s.vazia); if(!salas.length){ _duplaAvisoTentando = false; return; }
+      const itens = [];
+      for(const s of salas){ const d = await duplasDaSala(s, hj).catch(() => null); if(!d) continue;
+        const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(d.solo === usuario.uid || (d.livres.includes(usuario.uid) && d.livres.length > 1)) itens.push({ s, d, solo: true }); }
+      const assinatura = hj + "|" + itens.map(it => it.s.id + ":" + (it.d.nonce || 0) + (it.par ? ":" + it.par : "")).join(",");
+      if(!itens.length || hoje() !== hj || lsGet(chave, "") === assinatura || (lsGet(chave, "") === hj && itens.every(it => !it.d.nonce && !it.d.escolhidas.length))){ _duplaAvisoTentando = false; return; }
+      if(document.querySelector(".modal-bg, .tutorial, .dica-nav, #mjTela") || tabAtual !== "inicio"){ _duplaAvisoTentando = false; setTimeout(duplaAvisoDoDia, 5000); return; }
+      lsSet(chave, assinatura); _duplaAvisoTentando = false;
+      const pessoa = (d, id) => { const m = d.lista.find(x => x.uid === id) || {}; return { nome: m.nome || "Jogador", profeta: m.profeta || PROFETA_PADRAO, nivel: m.nivel || 0 }; };
+      const av = j => `<span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
+      const eu = { nome: "Você", profeta: meuBoneco(), nivel: meuNivel() };
+      const blocos = itens.map((it, k) => it.solo
+        ? `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small><p class="dpm-solo">Hoje o sorteio deixou você <b>sem dupla</b>. ${it.d.livres.length > 1 ? "Toque em <b>Ver as duplas</b> para escolher a sua dupla entre quem também está sem dupla." : "Amanhã tem sorteio novo."}</p></div>`
+        : `<div class="dpm-bloco"><small class="dpm-sala">Sala ${esc(it.s.nome)}</small>
+           <div class="dpm-reel" data-reel="${k}" aria-hidden="true"><div class="dpm-faixa"></div><span class="dpm-mira"></span></div>
+           <p class="dpm-revela" data-rev="${k}" aria-live="polite">Sorteando a sua dupla…</p>
+           ${it.d.pares.length < DUPLA_MIN ? `<small class="dpm-obs">Nesta sala o prêmio das duplas vale a partir de ${DUPLA_MIN} duplas.</small>` : ""}</div>`).join("");
+      const temPar = itens.some(it => !it.solo);
+      modal("Sorteio das duplas", `<div class="dpm">${blocos}
+        ${temPar ? `<p class="dpm-tx">Façam o quiz de hoje: os pontos dos dois se somam. Amanhã, cada um da <b>1ª dupla</b> da sala ganha <b>+${DUPLA_PREMIOS[0]}</b> moedas (2ª +${DUPLA_PREMIOS[1]}, 3ª +${DUPLA_PREMIOS[2]}).</p>` : ""}
+        <div class="btn-row"><button type="button" class="btn btn-ghost" id="dpmVer">Ver as duplas</button><button type="button" class="btn btn-main" id="dpmOk">Bora!</button></div></div>`,
+        (m, fechar) => {
+          let vivo = true; const _f = fechar; fechar = () => { vivo = false; _f(); };
+          m.querySelector("#dpmOk").onclick = () => { tocar("toque"); fechar(); };
+          m.querySelector("#dpmVer").onclick = () => { tocar("toque"); fechar(); const s = (itens.find(it => !it.solo) || itens[0]).s;
+            try{ definirSala(s.id); }catch(e){} rkVista = "ranking"; lsSet(KEY + ":rkVista", "ranking"); rkPeriodo = "duplas"; lsSet(KEY + ":rkPeriodo", "duplas"); corridaVista = "pista"; nav("ranking"); };
+          /* a roleta: uma esteira com os personagens da sala passa rápido, vai desacelerando e para na dupla */
+          const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          let soltouConfete = false;
+          itens.forEach((it, k) => { if(it.solo) return;
+            const reel = m.querySelector(`[data-reel="${k}"]`), rev = m.querySelector(`[data-rev="${k}"]`); if(!reel) return;
+            const faixa = reel.querySelector(".dpm-faixa"), alvo = pessoa(it.d, it.par);
+            let cand = it.d.lista.filter(x => x.uid !== usuario.uid && x.uid !== it.par).map(x => pessoa(it.d, x.uid)); if(!cand.length) cand = [alvo];
+            const rnd = albumRng("roleta|" + it.s.id + "|" + hj + "|" + k);
+            const FIM = 34, seq = []; for(let n = 0; n < FIM + 3; n++){ seq.push(n === FIM ? alvo : cand[Math.floor(rnd() * cand.length)]); }
+            faixa.innerHTML = seq.map((j, n) => `<div class="dpm-it${n === FIM ? " alvo" : ""}"><span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span><b>${esc(String(j.nome).split(" ")[0])}</b></div>`).join("");
+            const W = 84, centro = () => reel.clientWidth / 2 - W / 2, fim = () => -(FIM * W) + centro();
+            const revela = () => { if(!vivo) return; reel.classList.add("parou"); rev.innerHTML = `Sua dupla de hoje é <b>${esc(alvo.nome)}</b>!`; rev.classList.add("on");
+              tocar("subiu"); if(!soltouConfete && typeof confetes === "function"){ soltouConfete = true; try{ confetes(); }catch(e){} } };
+            if(calmo){ faixa.style.transform = `translateX(${fim()}px)`; return setTimeout(revela, 300); }
+            faixa.style.transform = `translateX(${centro() - 3 * W}px)`;
+            const DUR = 4300 + k * 500, t0 = performance.now() + 350, x0 = centro() - 3 * W, x1 = fim();
+            const ease = t => 1 - Math.pow(1 - t, 4);          // rápido no começo, bem devagar no fim
+            let ultimo = 0;
+            const anda = agora => { if(!vivo) return;
+              const t = Math.max(0, Math.min(1, (agora - t0) / DUR)), x = x0 + (x1 - x0) * ease(t);
+              faixa.style.transform = `translateX(${x.toFixed(1)}px)`;
+              const passou = Math.floor((x0 - x) / W + .5); if(passou !== ultimo){ ultimo = passou; tocar("tique"); }
+              if(t < 1) requestAnimationFrame(anda); else setTimeout(revela, 180); };
+            requestAnimationFrame(anda);
+          });
+        });
+    }catch(e){ _duplaAvisoTentando = false; console.warn("aviso das duplas", e); }
+  };
+  setTimeout(() => tentar(0), 1200);
+}
 async function telaRankingPontos(){
   const sala = salaAtual(), variasSalas = SALAS.length + SALAS_OUTRAS.length > 1, cfg = corridaCfg(), lic = cfg.atual || cfg.lics[cfg.lics.length - 1];
-  if(["dia", "semana", "tri"].indexOf(rkPeriodo) < 0) rkPeriodo = "semana";
-  const PER = { dia: "Dia", semana: "Semana", tri: "Trimestre" };
+  if(["dia", "semana", "tri", "duplas"].indexOf(rkPeriodo) < 0) rkPeriodo = "semana";
+  const PER = { dia: "Dia", semana: "Semana", tri: "Trimestre", duplas: "Duplas" };
   app.innerHTML = `${rkSeg()}<div class="rk3">
     <div class="rk3-topo">${rkSalaBtn(sala, variasSalas, "rkSalas")}<button type="button" class="rk3-share" id="rkShare" disabled aria-label="Compartilhar o ranking" title="Compartilhar o ranking">${RK_ICONES.share}<span>Compartilhar</span></button></div>
-    <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}</div>
+    <div class="tabs rk3-per" role="tablist" aria-label="Período">${Object.keys(PER).map(k => `<button type="button" role="tab" data-rp="${k}" aria-selected="${rkPeriodo === k}">${PER[k]}</button>`).join("")}${rkPeriodo === "duplas" ? `<button type="button" class="rk3-info" id="rkDpInfo" aria-label="Como funcionam as duplas" title="Como funcionam as duplas">i</button>` : ""}</div>
     <div id="rkCorpo"><section class="panel"><p class="vazio">Carregando o ranking…</p></section></div></div>`;
   ligarSeg();
   app.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { rkPeriodo = b.dataset.rp; lsSet(KEY + ":rkPeriodo", rkPeriodo); if(typeof tocar === "function") tocar("toque"); telaRankingPontos(); });
   ligarSalaSel("rkSalas"); ligarDin();
   try{
+    if(rkPeriodo === "duplas"){ await rkDuplasCorpo(sala, lic); duplaConferirPremio(); return; }
     const membros = await membrosAtivos(sala);
     let res = await resultadosDaSala(sala, rkPeriodo === "tri" ? { trimestre: cfg.tri } : { licaoId: lic && lic.id });
     if(!$("rkCorpo") || salaAtual().id !== sala.id || tabAtual !== "ranking") return;
@@ -21819,6 +22320,11 @@ async function sqVerPerguntas(x){
   window.addEventListener('load', tudo);
 })();
 
+</script>
+<script>
+/* altura real do topo (para o cabeçalho fixo do mapa ficar logo abaixo dele) */
+(function(){ const med = () => { const t = document.querySelector(".topbar"); if(t && t.offsetHeight) document.documentElement.style.setProperty("--topo-h", t.offsetHeight + "px"); };
+  window.addEventListener("resize", med); new MutationObserver(() => requestAnimationFrame(med)).observe(document.body, { childList: true, subtree: false }); setInterval(med, 2000); med(); })();
 </script>
 </body>
 </html>
