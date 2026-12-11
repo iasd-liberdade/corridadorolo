@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261210.030155">
+<meta name="versao" content="20261211.002118">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -13525,7 +13525,7 @@ async function carregarSalas(doAparelho){
     }
     // Mantém meu nome/profeta atualizados nas salas
     const nv = typeof nivelAtual === "function" ? nivelAtual() : 0;
-    mems.filter(m => m.salaId !== SALA_GLOBAL_ID).forEach(m => { if(m.nome !== (perfil.nome || "") || m.profeta !== meuBoneco() || (m.nivel || 0) !== nv || (m.pista || "") !== minhaPista() || (m.mov || "") !== meuMovimento()) DB.salvarMembro({ salaId: m.salaId, uid: eu, nome: perfil.nome || "", profeta: meuBoneco(), nivel: nv, pista: minhaPista(), mov: meuMovimento() }).catch(()=>{}); });
+    mems.filter(m => m.salaId !== SALA_GLOBAL_ID).forEach(m => { if(m.nome !== (perfil.nome || "") || m.profeta !== meuBoneco() || (m.nivel || 0) !== nv || (m.pista || "") !== minhaPista() || (m.mov || "") !== meuMovimento() || (m.master === true) !== ehMaster()) DB.salvarMembro({ salaId: m.salaId, uid: eu, nome: perfil.nome || "", profeta: meuBoneco(), nivel: nv, pista: minhaPista(), mov: meuMovimento(), master: ehMaster() }).catch(()=>{}); });
     // Solicitações esperando a minha aprovação (salas privadas que eu criei)
     const minhas = SALAS.filter(x => !x.global && !x.publica && podeGerenciarSala(x));
     const listas = await Promise.all(minhas.map(x => membrosDaSalaG(x.id).catch(() => [])));
@@ -19014,13 +19014,18 @@ async function cancelarConflitos(t, visto, ate){
 }
 const trTxtConflito = (c, puro) => `${c.t.de === usuario.uid ? "sua proposta para" : "a proposta de"} ${puro ? trOutro(c.t) : esc(trOutro(c.t))} (${puro ? trNomes(c.veio.length ? c.veio : c.saiu) : esc(trNomes(c.veio.length ? c.veio : c.saiu))})`;
 const _trAvKey = () => KEY + ":trocasCanceladasVistas:" + usuario.uid;
+/* "já vi" guardado na conta: mescla com o que já está lá (merge), sem apagar os outros */
+function vistoNaConta(nome, valor){ if(!usuario || !perfil) return; perfil.vistos = Object.assign({}, perfil.vistos || {}, { [nome]: valor }); DB.salvarUsuario(usuario.uid, { vistos: { [nome]: valor } }).catch(() => {}); }
 function trAvisada(id){ const v = lsGet(_trAvKey(), []); if(!v.includes(id)){ v.push(id); lsSet(_trAvKey(), v.slice(-150)); } }
 /* avisa as propostas canceladas sozinhas (pela troca aceita de alguém) que eu ainda não vi */
 function avisarTrocasCanceladas(){
-  if(!usuario) return; const vistas = lsGet(_trAvKey(), []);
-  const novas = TROCAS.filter(t => t.status === "cancelado" && t.motivo && !vistas.includes(t.id) && (t.de === usuario.uid || t.para === usuario.uid));
+  if(!usuario) return; const vistas = lsGet(_trAvKey(), []), ate = +((perfil && perfil.vistos) || {}).trAte || 0, semana = Date.now() - 7 * 864e5;
+  const novas = TROCAS.filter(t => t.status === "cancelado" && t.motivo && !vistas.includes(t.id) && (t.de === usuario.uid || t.para === usuario.uid)
+    && (+t.respondido || 0) > ate && (+t.respondido || Date.now()) > semana);          // já visto em qualquer aparelho, ou antigo (mais de 7 dias): não avisa de novo
+  TROCAS.filter(t => t.status === "cancelado" && !vistas.includes(t.id) && !novas.includes(t)).forEach(t => trAvisada(t.id));
   if(!novas.length) return;
   novas.forEach(t => trAvisada(t.id));
+  vistoNaConta("trAte", Math.max(ate, ...novas.map(t => +t.respondido || Date.now())));
   const linha = t => { const m = t.motivo || {}, cs = trLista(m.cartas), eu = m.quem === usuario.uid, nome = cs.length ? trNomes(cs) : "a figurinha";
     return `<li><b>${t.de === usuario.uid ? "Sua proposta para " + esc(t.paraNome || "?") : "A proposta de " + esc(t.deNome || "?")}</b><span>${eu ? (m.tipo === "recebeu" ? `Você já recebeu ${esc(nome)} em outra troca.` : `${esc(nome)} já saiu do seu álbum em outra troca.`)
       : (m.tipo === "recebeu" ? `${esc(String(t.de === usuario.uid ? t.paraNome : t.deNome || "").split(" ")[0] || "A outra pessoa")} já recebeu ${esc(nome)} em outra troca.` : `${esc(nome)} já foi trocada pela outra pessoa.`)}</span></li>`; };
@@ -20999,7 +21004,7 @@ async function duplaEscolher(s, dia, par){
   const k = s.id + "|" + dia; _dpEsc[k] = { em: Date.now(), v: ((_dpEsc[k] || {}).v || []).concat([e]) };
 }
 const duplaInicioDia = dia => Date.parse(dia + "T00:00:00-03:00");
-const DUPLA_BASE_DESDE = "2026-12-10", _dpBase = {};
+const DUPLA_BASE_DESDE = "2026-12-10", DUPLA_TODOS_DESDE = "2026-12-11", _dpBase = {};
 async function duplaBase(s, dia, nonce, lista, pares, solo, fora){
   if(dia < DUPLA_BASE_DESDE) return null;
   const id = s.id + "_" + dia + "_" + (nonce || 0); let b = _dpBase[id];
@@ -21030,12 +21035,15 @@ async function duplasDaSala(s, dia){
   const res = (await Promise.all(lics.map(l => resultadosDaSala(s, { licaoId: l.id }).catch(() => [])))).flat().filter(r => r.data < dia && lics.some(l => l.id === r.licaoId) && !(r.quando > duplaInicioDia(dia)));
   const vezes = {}; res.forEach(r => { vezes[r.uid] = (vezes[r.uid] || 0) + 1; });
   const nonce = await duplaRefazDe(s, dia);
-  const ids = [...new Set(lista.map(m => m.uid))].filter(id => vezes[id] > 0).sort();
-  const fora = lista.map(m => m.uid).filter(id => !(vezes[id] > 0));
+  const todos = dia >= DUPLA_TODOS_DESDE;
+  const ids = [...new Set(lista.map(m => m.uid))].filter(id => todos || vezes[id] > 0).sort();
+  const fora = todos ? [] : lista.map(m => m.uid).filter(id => !(vezes[id] > 0));
+  const mestres = todos ? lista.filter(m => m.master === true).map(m => m.uid).sort() : [];
   const rnd = albumRng("dupla|" + s.id + "|" + dia + (nonce ? "|" + nonce : ""));
   for(let i = ids.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
   let solo = null;
-  if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
+  if(ids.length % 2 && mestres.some(u => ids.includes(u))){ const mu = mestres.find(u => ids.includes(u)); solo = ids.splice(ids.indexOf(mu), 1)[0]; }          // ímpar: o master fica fora do sorteio
+  else if(ids.length % 2){ let k = ids.length - 1; for(let i = ids.length - 1; i >= 0; i--) if(vezes[ids[i]] < vezes[ids[k]]) k = i; solo = ids.splice(k, 1)[0]; }   // ímpar: fica sem dupla quem jogou menos (empate: o sorteio decide)
   const pares = []; for(let i = 0; i + 1 < ids.length; i += 2) pares.push([ids[i], ids[i + 1]]);
   const base = await duplaBase(s, dia, nonce, lista, pares, solo, fora);
   if(base){ pares.length = 0; base.pares.forEach(p => pares.push(p)); solo = base.solo; fora.length = 0; base.fora.forEach(x => fora.push(x)); if(base.saiu.length) lista = lista.concat(base.saiu); }
@@ -21141,7 +21149,7 @@ async function rkDuplasCorpo(sala, lic){
     h += `<section class="panel dp-lista-p"><ol class="dp-lista">${R.lst.map(x => { const v = duplaPremioDe(R, x), meu = x.a === eu || x.b === eu;
       return `<li class="${meu ? "eu" : ""} ${x.p > 0 && x.pos <= 3 ? "p" + x.pos : ""}"><span class="dp-pos">${x.p > 0 ? medalha(x.pos) : "–"}</span><span class="dp-avs">${av(x.a)}${av(x.b)}</span>
         <span class="dp-nomes"><b>${x.b === eu ? `Você e ${esc(primeiro(x.a))}` : `${esc(primeiro(x.a))} e ${esc(primeiro(x.b))}`}</b><small>${x.b === eu ? `${fmt(x.pb)} + ${fmt(x.pa)}` : `${fmt(x.pa)} + ${fmt(x.pb)}`}</small></span><span class="dp-pts"><b>${fmt(x.p)}</b>${v ? `<em>+${v}</em>` : ""}</span></li>`; }).join("")}</ol>
-      ${R.solo && R.solo !== eu ? `<p class="dp-nota">Sem dupla ${ehHoje ? "hoje" : "nesse dia"}: ${esc(P(R.solo).nome)}.</p>` : ""}
+
       ${R.lst.length < DUPLA_MIN ? `<p class="dp-nota">O prêmio das duplas vale em salas com pelo menos ${DUPLA_MIN} duplas (${DUPLA_MIN * 2} jogadores). Chame mais gente para a sala!</p>` : ""}</section>`;
   }
   if(ehMaster() && ehHoje) h += `<section class="panel dp-master"><button type="button" class="btn btn-ghost" id="dpRefazer">🎲 Refazer o sorteio de hoje</button><small>Só o master vê este botão.${R.nonce ? ` Já refeito ${R.nonce}× hoje.` : ""}</small></section>`;
@@ -21208,6 +21216,8 @@ let _duplaAvisoTentando = false;
 function duplaAvisoDoDia(){
   if(_duplaAvisoTentando || !usuario || !perfil) return;
   const hj = hoje(), chave = KEY + ":duplaVista:" + usuario.uid;
+  { const l = String(lsGet(chave, "") || ""), r = String(((perfil && perfil.vistos) || {}).dupla || ""), dl = l.split("|")[0], dr = r.split("|")[0];
+    if(r && (dr > dl || (dr === dl && r.length > l.length))) lsSet(chave, r); }
   if(String(lsGet(chave, "")).split("|")[0] === hj && Date.now() - (duplaAvisoDoDia.em || 0) < 5 * 60000) return;          // já viu hoje: só confere de novo (se o master refez o sorteio) a cada 5 min
   duplaAvisoDoDia.em = Date.now();
   _duplaAvisoTentando = true;
@@ -21218,11 +21228,11 @@ function duplaAvisoDoDia(){
       const salas = (SALAS || []).filter(s => !s.global && !s.vazia); if(!salas.length){ _duplaAvisoTentando = false; return; }
       const itens = [];
       for(const s of salas){ const d = await duplasDaSala(s, hj).catch(() => null); if(!d) continue;
-        const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(d.solo === usuario.uid || (d.livres.includes(usuario.uid) && d.livres.length > 1)) itens.push({ s, d, solo: true }); }
+        const par = d.pares.find(x => x.includes(usuario.uid)); if(par) itens.push({ s, d, par: par[0] === usuario.uid ? par[1] : par[0] }); else if(!ehMaster() && (d.solo === usuario.uid || (d.livres.includes(usuario.uid) && d.livres.length > 1))) itens.push({ s, d, solo: true }); }
       const assinatura = hj + "|" + itens.map(it => it.s.id + ":" + (it.d.nonce || 0) + (it.par ? ":" + it.par : "")).join(",");
       if(!itens.length || hoje() !== hj || lsGet(chave, "") === assinatura || (lsGet(chave, "") === hj && itens.every(it => !it.d.nonce && !it.d.escolhidas.length))){ _duplaAvisoTentando = false; return; }
       if(document.querySelector(".modal-bg, .tutorial, .dica-nav, #mjTela") || tabAtual !== "inicio"){ _duplaAvisoTentando = false; setTimeout(duplaAvisoDoDia, 5000); return; }
-      lsSet(chave, assinatura); _duplaAvisoTentando = false;
+      lsSet(chave, assinatura); vistoNaConta("dupla", assinatura); _duplaAvisoTentando = false;
       const pessoa = (d, id) => { const m = d.lista.find(x => x.uid === id) || {}; return { nome: m.nome || "Jogador", profeta: m.profeta || PROFETA_PADRAO, nivel: m.nivel || 0 }; };
       const av = j => `<span class="dpm-av">${avatarSVG(personagemDe(j.profeta, j.nivel), null, j.nivel)}</span>`;
       const eu = { nome: "Você", profeta: meuBoneco(), nivel: meuNivel() };
@@ -22467,13 +22477,9 @@ async function sqVerPerguntas(x){
     rail.appendChild(db);
     /* linha de cima: Copa (em breve) à esquerda e a semana ao lado; o cartão do quiz do dia vem logo abaixo */
     var topo2 = el('div', 'v3-topo2');
-    var copa = el('button', 'v3-copa', '<span class="v3-copa-ic">' + COPA_SVG + '</span><span class="v3-copa-lb">Em breve</span>');
+    var copa = el('button', 'v3-copa', '<span class="v3-copa-ic">' + COPA_SVG + '</span><span class="v3-copa-lb">' + (typeof copaEtiqueta === 'function' ? copaEtiqueta().t : '') + '</span>');
     copa.type = 'button'; copa.setAttribute('aria-label', 'Copa Rolo: em breve');
-    copa.onclick = function(){
-      var emBreve = function(){ if(typeof window.dicaPequena === 'function') window.dicaPequena(copa, 'Copa Rolo', 'A Copa Rolo estará disponível em breve. Aguarde!'); };
-      if(typeof ehMaster === 'function' && ehMaster()){ window.nav('copa'); return; }
-      if(typeof copaAberta === 'function') copaAberta().then(function(ab){ if(ab) window.nav('copa'); else emBreve(); }).catch(emBreve); else emBreve();
-    };
+    copa.onclick = function(){ window.nav('copa'); };
     /* os 4 ícones (Copa, Baú, Super quiz, Desafios) numa coluna só à esquerda, com a mesma distância entre eles;
        à direita, a semana em cima e o cartão do quiz do dia embaixo */
     rail.insertBefore(copa, rail.firstChild);
@@ -22804,6 +22810,9 @@ async function sqVerPerguntas(x){
 .cpa-final-s{text-align:center;font-size:11px;font-weight:800;color:#8A6500;margin:-4px 0 2px}
 .cpa-regras{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .cpa-regras li{font-size:13px;line-height:1.35;background:#F7F8FE;border:1px solid #E1E3F3;border-radius:10px;padding:7px 9px;color:#2B2580}
+/* etiqueta do troféu (Início) */
+.v3-copa-lb.conta{font-variant-numeric:tabular-nums;background:#282455;border-color:#F2BE2E;color:#FFE08A}
+.v3-copa-lb.abre{background:linear-gradient(180deg,#FFE08A,#F2BE2E);border-color:#fff;color:#2B2580}
 /* chaveamento */
 .cpa-chave-w{max-width:calc(100% + 20px);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -10px;padding:0 10px 4px}
 .cpa-chave{display:grid;grid-template-columns:repeat(3,150px) 160px repeat(3,150px);gap:0 14px;min-width:max-content}
@@ -22871,6 +22880,15 @@ async function copaPagar(pagar){
   try{ await DB.salvarUsuario(usuario.uid, { compras }); perfil.compras = compras; atualizarCasca(); return true; }catch(e){ aviso("Não deu para " + (pagar ? "pagar" : "devolver") + " as moedas: " + erroMsg(e)); return false; }
 }
 async function copaAberta(){ try{ const c = await DB.copaGet(COPA_ED); _copaCfg = c; return !!(c && c.aberta); }catch(e){ return false; } }
+/* etiqueta do troféu no Início: contagem até abrir as inscrições, depois "Inscreva-se" até o fim do prazo */
+function copaEtiqueta(){
+  const agora = Date.now(), dois = n => String(n).padStart(2, "0");
+  if(agora < COPA_INI_INSCR){ let f = COPA_INI_INSCR - agora; const d = Math.floor(f / 864e5); f -= d * 864e5; const h = Math.floor(f / 36e5); f -= h * 36e5; const m = Math.floor(f / 6e4), s2 = Math.floor((f - m * 6e4) / 1e3);
+    return { t: d ? `${d}d ${dois(h)}h` : h ? `${dois(h)}h ${dois(m)}m` : `${dois(m)}:${dois(s2)}`, a: "Copa Rolo: inscrições abrem em 14/12", c: "conta" }; }
+  if(agora < COPA_FIM_INSCR) return { t: "Inscreva-se!", a: "Copa Rolo: inscrições abertas", c: "abre" };
+  return { t: "Copa Rolo", a: "Copa Rolo", c: "" };
+}
+setInterval(() => { const e = copaEtiqueta(); document.querySelectorAll(".v3-copa-lb").forEach(lb => { if(lb.textContent !== e.t) lb.textContent = e.t; lb.classList.toggle("conta", e.c === "conta"); lb.classList.toggle("abre", e.c === "abre"); const b = lb.closest(".v3-copa"); if(b) b.setAttribute("aria-label", e.a); }); }, 1000);
 function copaTaca(){ const c = document.querySelector(".v3-copa-ic"); return c ? c.innerHTML : "🏆"; }
 async function telaCopa(){
   tabAtual = "copa"; atualizarCasca(); pararTimer(); window.scrollTo(0, 0);
@@ -22967,9 +22985,7 @@ async function telaCopa(){
   const corpo = `<section class="cpa-card cpa-corpo"><div class="cpa-abas" role="tablist">${Object.keys(ABAS).map(k => `<button type="button" role="tab" class="${k === _copaAba ? "on" : ""}" aria-selected="${k === _copaAba}" data-cpaaba="${k}">${ABAS[k][0]}</button>`).join("")}</div>
     <div class="cpa-aba" id="cpaAba">${ABAS[_copaAba][1]()}</div></section>`;
   const adm = master ? `<section class="cpa-card cpa-adm"><h3>Master</h3>
-    <p class="cpa-nota" style="margin:0">${cfg.aberta ? "A página está <b>aberta para todos</b>." : "Só você vê esta página. Os outros jogadores ainda veem <b>Em breve</b>."}</p>
     <div class="cpa-acoes" style="justify-content:flex-start">
-      <button type="button" class="btn btn-ghost btn-sm" id="cpaAbrir">${cfg.aberta ? "Voltar para Em breve" : "Abrir a Copa para todos"}</button>
       <button type="button" class="btn btn-main btn-sm" id="cpaSortear" ${vagas.length < COPA_GRUPOS.length * 2 ? "disabled" : ""}>${grupos ? "Refazer sorteio dos grupos" : "Sortear os grupos"}</button>
       ${grupos ? `<button type="button" class="btn btn-ghost btn-sm" id="cpaDesfazer">Desfazer sorteio</button>` : ""}
     </div>
@@ -22997,7 +23013,6 @@ async function telaCopa(){
   const b2 = $("cpaSair"); if(b2) b2.onclick = async () => { if(!(await confirmar("Cancelar inscrição", `Você sai da Copa Rolo, libera a sua vaga e recebe as ${COPA_PRECO} moedas de volta.`, "Sair da Copa", "btn-danger"))) return;
     try{ await DB.copaSair(COPA_ED, usuario.uid); await copaPagar(false); aviso("Inscrição cancelada. As moedas voltaram."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
   if(master){
-    $("cpaAbrir").onclick = async () => { try{ await DB.copaSalvar(COPA_ED, { aberta: !cfg.aberta }); aviso(cfg.aberta ? "A Copa voltou para Em breve." : "A Copa está aberta para todos."); }catch(e){ aviso(erroMsg(e)); } recarregar(); };
     $("cpaSortear").onclick = async () => {
       const lista = vagas.slice();
       if(lista.length < COPA_VAGAS && !(await confirmar("Sortear os grupos", `Só ${lista.length} de ${COPA_VAGAS} vagas estão preenchidas. Sortear assim mesmo? Alguns grupos ficam incompletos.`, "Sortear", "btn-main"))) return;
@@ -23014,5 +23029,12 @@ async function telaCopa(){
   }
 }
 </script>
+<style>
+/* cartões: anil a 35% (igual ao fundo dos atalhos) */
+html body .panel:not(.mjg-ini),html body .post,html body .fd-nova,html body .v2-mais,html body .lanes .lane,html body .rk3-lista li,html body .mjg-intro.mjg-cartao,html body .v2-carr>.panel,html body .v2-carr>.panel:nth-child(n),html body .v2-carr>#inCorrida.panel,html body .abas-l + .panel,html body .adm2 .adm-c .panel,html body .v2 .v3-palco .v3-col .v2-semana.v2-semana-fora,html body .panel.hm-card.hm-hoje,html body .panel.hm-card:not(.mjg-ini),html body .v2-carr>.panel.hm-card{background:rgba(43,37,128,.35) !important}
+</style>
+<style>
+html body .v2-tiles{background:rgba(43,37,128,.35) !important}
+</style>
 </body>
 </html>
