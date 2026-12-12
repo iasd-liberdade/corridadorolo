@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261211.113809">
+<meta name="versao" content="20261212.041019">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -14230,7 +14230,13 @@ const MOV_QUADROS = { marcha: ["passoA", "passoB"], salto: ["agacha", "salto"], 
 let _avMasc = 0;
 /* Par de Asas: duas asas de penas (coberteiras, secundárias e primárias), com degradê e haste, que batem devagar a partir das costas */
 let _asasN = 0, _asasMolde = null;
+/* asa esquerda em imagem (figs/x/asa_anjo.webp); a direita é o espelho. Raiz nas costas em (8.6, 13.2), um pouco maior que o quadro */
 function asasSVG(){
+  const R = [8.6, 13.2], s = 1.12, b = { x: -2.4583, y: 5.2292, w: 11.8542, h: 15.0833 };
+  const img = `<g transform="translate(${R[0]} ${R[1]}) scale(${s}) translate(${-R[0]} ${-R[1]})"><image href="figs/x/asa_anjo.webp" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="none"/></g>`;
+  return `<g class="av-asas av-asas2"><g class="asx-e">${img}</g><g class="asx-d"><g transform="translate(22 0) scale(-1 1)">${img}</g></g></g>`;
+}
+function asasSVG_vetor(){
   if(!_asasMolde){
     const f = n => n.toFixed(2);
     /* uma pena: base (bx,by), direção em graus (0 = direita, 90 = para baixo), comprimento e largura */
@@ -23274,6 +23280,10 @@ html body .v2-tiles{background:rgba(43,37,128,.35) !important}
 .cpa-meu small{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#6B67A8 !important;opacity:1 !important}
 .cpa-meu b,.cpa-meu span{color:#2B2580 !important}
 .cpa-meu b{font-size:15px}
+</style>
+<style>
+html body svg.avatar:has(.av-asas2){overflow:visible !important}
+.av-asas2 image{image-rendering:auto}
 </style>
 </body>
 </html>
