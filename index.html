@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.134801">
+<meta name="versao" content="20261223.154712">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7591,7 +7591,7 @@ label.trc-recado input{width:100%;height:auto;margin:0;box-sizing:border-box;pad
 }</style><style>
 .tiles:not(.vf) .tile.t0,.tiles:not(.vf) .tile.t1,.tiles:not(.vf) .tile.t2,.tiles:not(.vf) .tile.t3{background:linear-gradient(180deg,#8A8DCD,#5656B6) !important;box-shadow:0 6px 0 #39367D !important;color:#fff !important;text-shadow:0 2px 0 rgba(0,0,0,.25) !important}
 .tiles:not(.vf) .tile.t0 .letter,.tiles:not(.vf) .tile.t1 .letter,.tiles:not(.vf) .tile.t2 .letter,.tiles:not(.vf) .tile.t3 .letter{color:#5656B6 !important}
-</style><style>html body .rk3-topo,html body .rk3>.rk3-topo{position:relative;z-index:6}html body .rk3-din-b{z-index:60}</style><style>
+</style><style>html body .rk3-topo,html body .rk3>.rk3-topo{position:relative;z-index:6}html body .rk3-din-b{z-index:60}</style><style>html body .trc .trc-tit,html body .trc .trc-tit>span{color:#2B2580 !important;text-shadow:none !important}html body .trc .trc-qt{color:#2B2580 !important;background:rgba(43,37,128,.14) !important}html body .trc .trc-nova{color:#fff !important}</style><style>
 .cp.cp-breve .cp-pe{display:flex;justify-content:center;align-items:center}
 .cp.cp-breve.trancada{filter:none}
 .cp-breve-tx .ij{flex:none;width:calc(24*var(--u)) !important;height:calc(24*var(--u)) !important;min-width:0;min-height:0;margin-right:calc(8*var(--u))}
@@ -20217,7 +20217,7 @@ async function modalTrocar(op){
       const quero = [], dou = [], primeiro = esc(String(outro.nome || "essa pessoa").split(" ")[0]);
       const pedidas = {}; trocasMinhasAbertas().forEach(t => trLista(t.quero).forEach(id => { (pedidas[id] = pedidas[id] || []).push(t.paraNome || "?"); }));
       const etiqueta = (c, attr) => { if(attr === "data-quero"){ const n = inv[c.id] || 0; return n ? `<span class="tr-tag tem">Você já tem${n > 1 ? " " + n : ""}</span>` : `<span class="tr-tag nova">Você não tem</span>`; }
-        return dele[c.id] > 0 ? `<span class="tr-tag tem">${primeiro} já tem</span>` : `<span class="tr-tag nova">${primeiro} não tem</span>`; };
+        return dele[c.id] > 0 ? `<span class="tr-tag tem">${primeiro} já tem ${dele[c.id]}</span>` : `<span class="tr-tag nova">${primeiro} não tem</span>`; };
       const grade = (lista, attr, marca) => `<div class="tr-grade" data-grade="${attr}">${lista.map(c => `<div class="tr-cel ${marca(c) ? "falta" : "tem"}">${etiqueta(c, attr)}${htmlFigurinha(c, 1, { cls: "mini", attr: `${attr}="${c.id}" aria-pressed="false"`, semConta: true })}<button type="button" class="tr-ver" data-ver="${c.id}" aria-label="Ver a carta: ${esc(c.nome)}">${iconeSVG("lupa")}</button></div>`).join("")}</div>`;
       const nFalta = pedir.filter(c => !((inv[c.id] || 0) > 0)).length;
       el.innerHTML = voltar + `
