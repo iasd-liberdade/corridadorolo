@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261226.034002">
+<meta name="versao" content="20261226.152817">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>
 /* Tablet: mostra o mesmo layout do celular, só que ampliado para ocupar a tela (o navegador escala a página).
@@ -7652,7 +7652,31 @@ html body .trb .tr-rodape{flex-wrap:wrap}
 html body .trb .trb-volta{border:0;background:transparent;color:#fff !important;font:800 14px/1 "Barlow",sans-serif;padding:10px 6px;box-shadow:none;min-height:0;margin:0}
 html body .trb .trb-prox{border:0;border-radius:13px;padding:12px 18px;font:900 15px/1 "Barlow",sans-serif;background:linear-gradient(180deg,#6CF2B8,#25C483);color:#04281a !important;box-shadow:0 3px 0 #14855a;min-height:0;margin:0}
 html body .trb .trb-prox:disabled{opacity:.45;box-shadow:none}
-</style><style>
+</style><style id="css-biblia">
+.bib-estante{margin-top:14px}
+.capa.gerada.biblia-capa{background:linear-gradient(160deg,#6B2E1F,#2E1410);color:#FFE7A3}
+.capa.gerada.biblia-capa .bib-cruz{width:46%;height:auto;flex:none;margin-top:8%}
+.capa.gerada.biblia-capa .bib-i{display:none}
+.capa.gerada.biblia-capa b{font-size:1.25em}
+.capa.gerada.biblia-capa small,.capa.gerada.biblia-capa b,.capa.gerada.biblia-capa i{color:#FFE7A3 !important}
+.bib-cont,.bib-ab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body .bib .bib-cont small,html body .bib .bib-ab small{display:block;font:900 11.5px/1.2 "Barlow",sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#4A4270 !important}
+.bib-cont b,.bib-ab b{display:block;font:900 18px/1.2 "Barlow",sans-serif;color:#221E5C}
+.bib-ab{border:2px solid #0E7F4C;background:#EEF9F2}
+.bib-livros{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+html body .bib-livros button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1.5px solid #E6D6B4;color:#221E5C !important;text-align:left;cursor:pointer;min-height:0;margin:0;box-shadow:0 2px 0 #E6D6B4;font-family:inherit}
+.bib-livros b{font:900 15px/1.2 "Barlow",sans-serif;color:#221E5C}
+html body .bib-livros small{font:700 12px/1.2 "Barlow",sans-serif;color:#4A4270 !important}
+.bib-caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+html body .bib-caps button{aspect-ratio:1/1;border-radius:12px;background:#FFFFFF;border:1.5px solid #E6D6B4;color:#221E5C !important;font:900 17px/1 "Barlow",sans-serif;cursor:pointer;min-height:0;margin:0;padding:0;box-shadow:0 2px 0 #E6D6B4}
+.bib-vs p{margin:0 0 10px;font:500 17px/1.6 "Nunito","Barlow",sans-serif;color:#221E5C}
+.bib-vs sup{font:900 11px/1 "Barlow",sans-serif;color:#4A46B8;margin-right:4px;vertical-align:super}
+.bib-cred{margin:12px 0 0;font:600 11.5px/1.4 "Barlow",sans-serif;color:#4A4270}
+.bib-cred a{color:#2E2A7A}
+.bib-nav{display:flex;justify-content:space-between;gap:8px;margin:4px 0 24px}
+.bib-nav .ca-bt,.bib-nav .ca-bt2{max-width:48%}
+</style>
+<style>
 @media (min-width:1100px){
   .livros:not(.um){grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:18px}
   .livros:not(.um) .livro{flex-direction:row;align-items:center;gap:22px;padding:18px}
@@ -7664,7 +7688,346 @@ html body .trb .trb-prox:disabled{opacity:.45;box-shadow:none}
   .livros.bib-estante .livro-tx b{font-size:22px !important}
 }
 @media (min-width:1500px){ .livros:not(.um){grid-template-columns:repeat(auto-fill,minmax(460px,1fr))} .livros:not(.um) .capa{width:170px} .livros.bib-estante{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))} .livros.bib-estante .capa{width:170px} }
-</style><style>
+</style><style id="css-livros-abas">
+.est-abas{margin:0 0 12px}
+.est-abas button{flex:1}
+.capa.gerada.ler-capa{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14% 10%;background:linear-gradient(160deg,var(--c),var(--c2));color:#FFE7A3;text-align:center}
+.capa.gerada.ler-capa b{font:900 1.05em/1.15 "Barlow",sans-serif;color:#FFE7A3 !important;letter-spacing:.2px}
+.capa.gerada.ler-capa small{font:800 .62em/1.2 "Barlow",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#F5D58A !important;display:block}
+.livros.um.ler-estante .capa.gerada.ler-capa b{font-size:15px}
+.livro-topo .capa.gerada.ler-capa{padding:10px 6px}.livro-topo .capa.gerada.ler-capa b{font-size:8.5px}.livro-topo .capa.gerada.ler-capa small{font-size:6px}
+.ler-acao{display:flex;flex-direction:column;gap:10px}
+.ler-prog{display:flex;align-items:center;gap:14px}
+.ler-prog>div{flex:none}
+html body .ler-prog small{display:block;font:900 11.5px/1.2 "Barlow",sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#E6E4FF !important}
+html body .ler-prog b{display:block;font:900 18px/1.2 "Barlow",sans-serif;color:#FFFFFF !important}
+.ler-barra{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}.ler-barra i{display:block;height:100%;background:#5FE0B0;border-radius:99px}
+a.btn.ler-abrir{display:flex;justify-content:center;text-decoration:none}
+html body .ler-nota{margin:0;font:600 13.5px/1.4 "Barlow",sans-serif;color:#F1F0FF !important}
+.ler-caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+html body .ler-caps button{aspect-ratio:1/1;border-radius:12px;background:#FFFFFF;border:1.5px solid #D9D6F0;color:#221E5C !important;font:900 16px/1 "Barlow",sans-serif;cursor:pointer;min-height:0;margin:0;padding:0;box-shadow:0 2px 0 #D9D6F0}
+html body .ler-caps button.ok{background:#16A36A;border-color:#0E7F4C;color:#FFFFFF !important;box-shadow:0 2px 0 #0E6B40}
+html body .ler-caps button.prox{border:2.5px solid #F5BD45}
+.imp-tipo{margin:0 0 14px}.imp-tipo button{flex:1}
+.ler-lista{display:flex;flex-direction:column;gap:8px}
+html body .ler-lista button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#FFFFFF;border:1.5px solid #D9D6F0;color:#221E5C !important;text-align:left;cursor:pointer;margin:0;min-height:0;box-shadow:0 2px 0 #D9D6F0;font-family:inherit}
+html body .ler-lista button.prox{border:2.5px solid #F5BD45}
+.ler-lista .ler-n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ECEAFB;font:900 15px/1 "Barlow",sans-serif;color:#2E2A7A}
+html body .ler-lista button.ok .ler-n{background:#16A36A;color:#fff}
+.ler-lista .ler-t b{display:block;font:800 15px/1.25 "Barlow",sans-serif;color:#221E5C}
+html body .ler-lista .ler-t small{display:block;font:700 12px/1.2 "Barlow",sans-serif;color:#5A5480 !important}
+.ler-pgs{display:flex;flex-direction:column;gap:12px}
+.ler-pg{margin:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.ler-pg img{display:block;width:100%;height:auto}
+.ler-pgw{position:relative;cursor:zoom-in;line-height:0}
+html body .ler-dica{margin:0 0 10px;font:700 13px/1.35 "Barlow",sans-serif;color:#F1F0FF !important;text-align:center}
+.lb.ler-lb{background:#15143A}
+.lb .ler-lbpg{position:relative;width:min(100%,900px);margin:0 auto;line-height:0;background:#fff}
+.lb .ler-lbpg img{width:100%;min-width:0;max-width:none}
+.ler-lbnav{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:81;display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(20,18,60,.88);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+html body .ler-lbnav button{width:44px;height:44px;min-height:0;margin:0;padding:0;border-radius:50%;border:0;background:#fff;color:#221E5C !important;font:900 24px/1 "Barlow",sans-serif;cursor:pointer}
+html body .ler-lbnav button:disabled{opacity:.35;cursor:default}
+html body .ler-lbnav span{min-width:62px;text-align:center;font:800 14px/1 "Barlow",sans-serif;color:#fff !important}
+.ler-fim{display:flex;flex-direction:column;gap:10px;margin:16px 0 28px}
+.ler-navc{display:flex;justify-content:space-between;gap:10px}
+@media (min-width:1100px){ .ler-cap .ler-pgs,.ler-cap .ler-fim{max-width:820px;margin-left:auto;margin-right:auto;width:100%} }
+.ler-adm-lista{display:flex;flex-direction:column;gap:10px}
+.ler-adm-it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center}
+.ler-adm-capa .capa{width:56px}.ler-adm-capa .capa.gerada.ler-capa{padding:8px 4px}.ler-adm-capa .capa.gerada.ler-capa b{font-size:7px}.ler-adm-capa .capa.gerada.ler-capa small{font-size:5px}
+.ler-adm-it small{display:block}.ler-adm-link{word-break:break-all;opacity:.8}
+@media (min-width:1100px){ .livros.ler-estante:not(.um), .livros.um.ler-estante{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))} .livros.um.ler-estante .livro{display:flex;flex-direction:row;align-items:center;gap:22px;padding:18px} .livros.um.ler-estante .capa{width:150px;flex:none} .livros.um.ler-estante .livro-tx b{font-size:22px !important} .livros.bib-estante{margin-top:0} }
+</style>
+<style id="css-livros-base">
+/* ===== Casa Aberta =====
+   fundo do jogo é roxo escuro: abas com letra branca; cartões creme com letra roxa escura (#221E5C / #3F3770) */
+.v2-tiles.cinco{grid-template-columns:repeat(5,1fr) !important;gap:4px !important}
+.v2-tiles.cinco .v2-lb{font-size:12.5px !important;line-height:1.1 !important;white-space:normal !important;text-align:center}
+.v2-tiles .t-casa .v2-ic svg{animation:rdMoedas 3s ease-in-out infinite .4s}
+.ca{padding-bottom:30px}
+.ca-abas{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:4px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ca-abas::-webkit-scrollbar{display:none}
+html body .ca-abas button{flex:none;border:1.5px solid rgba(255,255,255,.55);background:rgba(20,16,70,.45);color:#fff !important;border-radius:999px;padding:9px 15px;font:800 14px/1 "Barlow",sans-serif;cursor:pointer;min-height:0;margin:0;box-shadow:none}
+html body .ca-abas button.on{background:#FFFFFF;border-color:#FFFFFF;color:#221E5C !important;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.ca-card{background:#FFFBF0;color:#221E5C;border-radius:18px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 4px 0 #D9C49A,0 8px 18px rgba(20,10,60,.18)}
+html body .ca-card h3{margin:0 0 8px;font:900 18px/1.2 "Barlow",sans-serif;color:#221E5C !important}
+html body .ca-card p,html body .ca-card li,html body .ca-card dt,html body .ca-card dd,html body .ca-card span,html body .ca-card small,html body .ca-card label{color:inherit}
+.ca-card b{color:#221E5C}
+.ca-nota{margin:6px 0;font:600 13px/1.4 "Barlow",sans-serif;color:#4A4270 !important}
+.ca-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ca-cab h3{margin:0}
+.ca-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+html body .ca .ca-bt,html body .ca-bt{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 16px;background:#4A46B8;color:#FFFFFF !important;font:900 15px/1.15 "Barlow",sans-serif;box-shadow:0 3px 0 #2E2A7A;cursor:pointer;min-height:0;margin:0;text-align:center}
+html body .ca .ca-bt2,html body .ca-bt2{display:inline-flex;align-items:center;justify-content:center;border:2px solid #4A46B8;border-radius:14px;padding:10px 14px;background:#FFFFFF;color:#2E2A7A !important;font:800 14px/1.15 "Barlow",sans-serif;box-shadow:none;cursor:pointer;min-height:0;margin:0;text-align:center}
+html body .ca .ca-bt-sm{padding:7px 11px;font-size:13px;border-radius:11px}
+.ca-bt:disabled,.ca-bt2:disabled{opacity:.55}
+.ca-card .ca-bt{width:100%;margin-top:8px}
+.ca-card .ca-row .ca-bt,.ca-card .ca-cab .ca-bt,.ca-card .ca-ger-b .ca-bt{width:auto;margin-top:0}
+.ca-eq{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--c);color:#FFFFFF !important;font:900 12px/1.3 "Barlow",sans-serif;white-space:nowrap}
+.ca-eq.todas{background:#3F3770}
+.ca-tag{display:inline-block;font-style:normal;padding:2px 8px;border-radius:999px;background:#E9DEC6;color:#3B2E14 !important;font:800 11.5px/1.35 "Barlow",sans-serif}
+.ca-tag.ok{background:#0E7F4C;color:#FFFFFF !important}
+.ca-tag.prox{background:#4A46B8;color:#FFFFFF !important}
+.ca-tag.voce{background:#2E2A7A;color:#FFFFFF !important}
+.ca-ic{flex:none;width:40px;height:40px;border-radius:12px;background:#EFE6FF;display:grid;place-items:center;font-size:22px}
+.ca-big{width:84px;height:84px;margin:4px auto 8px;display:grid;place-items:center;font-size:56px}
+.ca-big svg{width:84px;height:84px}
+.ca-vazio{text-align:center}
+.ca-vazio p{font:600 14px/1.45 "Barlow",sans-serif;color:#3F3770}
+/* próxima programação */
+.ca-prox small{display:block;font:900 11.5px/1 "Barlow",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#4A4270;margin-bottom:8px}
+.ca-prox-l{display:flex;gap:10px;align-items:flex-start}
+.ca-prox-l b{display:block;font:900 16px/1.2 "Barlow",sans-serif}
+.ca-prox-l span{display:block;font:600 13px/1.35 "Barlow",sans-serif;color:#3F3770;margin:2px 0 5px}
+.ca-prox-l .ca-eq{display:inline-flex;color:#FFFFFF}
+/* placar */
+.ca-placar{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ca-placar li{border-radius:14px;background:#FFFFFF;border:2px solid var(--c);overflow:hidden}
+html body .ca-pl{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:transparent;color:#221E5C !important;text-align:left;cursor:pointer;min-height:0;margin:0;box-shadow:none;font-family:inherit}
+.ca-pos{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#FFFFFF !important;display:grid;place-items:center;font:900 15px/1 "Barlow",sans-serif}
+.ca-pl-n{flex:1;min-width:0}
+.ca-pl-n b{display:block;font:900 16px/1.15 "Barlow",sans-serif}
+.ca-pl-n small{display:block;font:600 12px/1.3 "Barlow",sans-serif;color:#4A4270}
+.ca-pl-t{flex:none;text-align:right;font:900 20px/1 "Barlow",sans-serif;color:#221E5C}
+.ca-pl-t small{display:block;font:700 11px/1.3 "Barlow",sans-serif;color:#4A4270}
+.ca-pl-det{padding:0 12px 10px}
+.ca-pl-det dl,.ca-dl{margin:0;display:flex;flex-direction:column;gap:4px}
+.ca-pl-det dl div,.ca-dl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed #D9C49A}
+.ca-pl-det dt,.ca-dl dt{font:600 13px/1.3 "Barlow",sans-serif;color:#3F3770}
+.ca-pl-det dt em{font-style:normal;color:#4A4270;font-size:12px}
+.ca-pl-det dd,.ca-dl dd{margin:0;font:900 14px/1.3 "Barlow",sans-serif;color:#221E5C;white-space:nowrap}
+.ca-dl .tot{border-top:2px solid #221E5C}
+.ca-dl .tot dt,.ca-dl .tot dd{font-weight:900;font-size:16px;color:#221E5C}
+.ca-regras{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font:600 13.5px/1.4 "Barlow",sans-serif;color:#3F3770}
+/* chips (equipes, filtros) — sobre o fundo roxo */
+.ca-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 4px;scrollbar-width:none}
+.ca-chips::-webkit-scrollbar{display:none}
+html body .ca-chips button{flex:none;border:2px solid var(--c);background:#FFFBF0;color:#221E5C !important;border-radius:999px;padding:7px 13px;font:800 13px/1 "Barlow",sans-serif;cursor:pointer;min-height:0;margin:0;box-shadow:none}
+html body .ca-chips button.on{background:var(--c);color:#FFFFFF !important;border-color:#FFFFFF}
+/* equipe */
+.ca-aviso{background:#FFF0CC}
+.ca-aviso p{margin:0;font:700 14px/1.4 "Barlow",sans-serif;color:#5A3A00 !important}
+.ca-eqcard{background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+html body .ca-eqcard,html body .ca-eqcard h3,html body .ca-eqcard p,html body .ca-eqcard b,html body .ca-eqcard small{color:#FFFFFF !important}
+.ca-eqtopo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ca-eqtopo small{display:block;font:900 11.5px/1 "Barlow",sans-serif;letter-spacing:.6px;text-transform:uppercase;opacity:.9}
+.ca-eqtopo h3{margin:3px 0 2px;font-size:22px}
+.ca-eqtopo p{margin:0;font:600 13.5px/1.3 "Barlow",sans-serif}
+.ca-eqpts{text-align:right}
+.ca-eqpts b{display:block;font:900 28px/1 "Barlow",sans-serif}
+.ca-membros{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ca-membros li{display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:12px;padding:6px 8px;border:1px solid #E6D6B4}
+.ca-av{flex:none;width:34px;height:40px;border-radius:9px;background:linear-gradient(180deg,#C9CDEE,#A9ADE0);display:grid;place-items:end center;overflow:hidden}
+.ca-av svg{width:100%;height:auto}
+.ca-mn{flex:1;min-width:0;font:800 14.5px/1.25 "Barlow",sans-serif;color:#221E5C}
+html body .ca-x{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #C8243A;background:#FFFFFF;color:#A3172B !important;font:900 17px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;min-height:0;margin:0;box-shadow:none}
+.ca-provas,.ca-freq,.ca-agenda,.ca-ger-l,.ca-ab,.ca-pres{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ca-provas li{display:flex;gap:10px;align-items:center;background:#FFFFFF;border-radius:12px;padding:8px 10px;border:1px solid #E6D6B4}
+.ca-provas li>div{flex:1;min-width:0}
+.ca-provas b,.ca-freq b{display:block;font:900 14.5px/1.2 "Barlow",sans-serif}
+.ca-provas span,.ca-freq span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770}
+.ca-provas em{flex:none;font-style:normal;font:800 12px/1.2 "Barlow",sans-serif;color:#3F3770;text-align:right;max-width:110px}
+.ca-provas li.ok{border-color:#0E7F4C;background:#EAF8F0}
+.ca-provas li.ok em{color:#0B5A37}
+.ca-freq li{display:grid;grid-template-columns:1fr 70px;gap:4px 10px;align-items:center;background:#FFFFFF;border-radius:12px;padding:8px 10px;border:1px solid #E6D6B4}
+.ca-freq em{grid-column:2;grid-row:1 / span 2;font-style:normal;text-align:right;font:900 12.5px/1.25 "Barlow",sans-serif;color:#221E5C}
+.ca-barra{height:9px;border-radius:9px;background:#E9DEC6;overflow:hidden}
+.ca-barra i{display:block;height:100%;background:var(--c);border-radius:9px}
+/* agenda */
+.ca-mes{font:900 12.5px/1 "Barlow",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#4A4270;padding:8px 2px 0}
+.ca-ag{display:flex;gap:10px;background:#FFFFFF;border-radius:14px;padding:10px;border:1px solid #E6D6B4}
+.ca-ag.prox{border:2px solid #4A46B8;background:#F3F1FF}
+.ca-ag.passou{background:#F6F1E6}
+.ca-ag-d{flex:none;width:46px;text-align:center;border-radius:10px;background:#2E2A7A;padding:6px 0}
+.ca-ag-d b{display:block;font:900 20px/1 "Barlow",sans-serif;color:#FFFFFF !important}
+.ca-ag-d span{display:block;font:800 11px/1.2 "Barlow",sans-serif;color:#E4E2FF !important;text-transform:uppercase}
+.ca-ag-i{flex:1;min-width:0}
+.ca-ag-i>b{display:block;font:900 15px/1.2 "Barlow",sans-serif}
+.ca-ag-i>span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770;margin:2px 0 5px}
+.ca-ag-b{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ca-ag-fr{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ca-ag-fr span,.ca-presq span{display:inline-block;padding:2px 8px;border-radius:8px;background:var(--c);color:#FFFFFF !important;font:800 11.5px/1.35 "Barlow",sans-serif}
+/* quizzes */
+.ca-qz-cab{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ca-qz-cab h3{margin:0}
+.ca-qz-cab small{display:block;font:600 12.5px/1.35 "Barlow",sans-serif;color:#3F3770}
+.ca-qz-sem{margin:8px 0 4px;font:900 12.5px/1 "Barlow",sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#4A4270}
+.ca-leitura{margin:4px 0;font:600 14px/1.4 "Barlow",sans-serif;color:#221E5C}
+.ca-ab li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFFFFF;border-radius:10px;padding:6px 8px;border:1px solid #E6D6B4}
+.ca-ab li>span{font:700 12.5px/1 "Barlow",sans-serif;color:#3F3770}
+html body .ca-lnk{border:0;background:transparent;color:#2E2A7A !important;font:900 14px/1.2 "Barlow",sans-serif;text-decoration:underline;cursor:pointer;padding:4px;min-height:0;margin:0;box-shadow:none}
+.ca-feito{margin:10px 0 0;padding:10px;border-radius:12px;background:#EAF8F0;color:#0B5A37 !important;font:700 14px/1.35 "Barlow",sans-serif}
+.ca-feito b{color:#0B5A37}
+.ca-pend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.ca-pend small{width:100%;font:700 12.5px/1.2 "Barlow",sans-serif;color:#3F3770}
+.ca-res{text-align:center}
+.ca-res small{display:block;font:800 12px/1.2 "Barlow",sans-serif;color:#4A4270;text-transform:uppercase;letter-spacing:.4px}
+html body .ca-res h3{font-size:30px;margin:6px 0}
+.ca-res p{font:600 15px/1.4 "Barlow",sans-serif;color:#3F3770}
+.ca-res .ca-bt2{width:100%;margin-top:8px}
+/* QR */
+.ca-qr{text-align:center}
+.ca-qr p{font:600 14px/1.4 "Barlow",sans-serif;color:#3F3770}
+.ca-qr-box{width:min(78vw,300px);margin:8px auto;padding:10px;background:#FFFFFF;border-radius:16px;border:2px solid #221E5C}
+.ca-qr-box svg{display:block;width:100%;height:auto}
+.ca-qr-nome{margin:6px 0 4px;font-size:18px}
+/* recepção */
+.ca-cam{position:relative;margin:10px 0;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1/1;max-width:420px}
+.ca-cam video{width:100%;height:100%;object-fit:cover;display:block}
+.ca-mira{position:absolute;inset:16%;border:3px solid #FFFFFF;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.ca-lido{min-height:0;border-radius:12px;font:700 15px/1.35 "Barlow",sans-serif}
+.ca-lido.ok,.ca-lido.ja,.ca-lido.erro{padding:10px 12px;margin:8px 0}
+.ca-lido.ok{background:#EAF8F0;color:#0B5A37}
+.ca-lido.ja{background:#FFF0CC;color:#5A3A00}
+.ca-lido.erro{background:#FDE7EA;color:#8E1428}
+.ca-lido .ca-eq{margin-left:6px}
+.ca-alerta{margin:6px 0;padding:8px 10px;border-radius:10px;background:#FFF0CC;color:#5A3A00 !important;font:700 13px/1.35 "Barlow",sans-serif}
+.ca-presq{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.ca-pres li{display:flex;align-items:center;gap:8px;background:#FFFFFF;border-radius:10px;padding:6px 8px;border:1px solid #E6D6B4}
+.ca-card select,.ca-card input[type=text],.ca-card input[type=date],.ca-card input[type=number],.ca-card input[type=time],.ca-card input[type=search]{width:100%;box-sizing:border-box;border:2px solid #CDB384;border-radius:12px;padding:10px;background:#FFFFFF;color:#221E5C;font:700 15px/1.2 "Barlow",sans-serif}
+.ca-card .field{margin:8px 0}
+.ca-card .field label{display:block;margin:0 0 4px;font:800 13px/1.2 "Barlow",sans-serif;color:#221E5C !important}
+/* gerenciar */
+.ca-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
+.ca-ger-eq{border-left:8px solid var(--c)}
+.ca-ger-eq h3{display:flex;align-items:center;gap:8px}
+.ca-dot{width:14px;height:14px;border-radius:50%;background:var(--c);display:inline-block}
+.ca-ger-l li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#FFFFFF;border-radius:12px;padding:9px 10px;border:1px solid #E6D6B4}
+.ca-ger-l li.hoje{border:2px solid #4A46B8}
+.ca-ger-i{flex:1 1 200px;min-width:0}
+.ca-ger-i b{display:block;font:900 14.5px/1.2 "Barlow",sans-serif}
+.ca-ger-i>span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770;margin:2px 0 5px}
+.ca-ger-b{display:flex;gap:6px;flex-wrap:wrap}
+/* dentro das janelas (fundo creme do jogo) */
+.ca-m-dica{font:600 13.5px/1.4 "Barlow",sans-serif;color:#3F3770 !important;margin:4px 0 8px}
+.ca-sel{list-style:none;margin:6px 0;padding:0;max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ca-sel li label,html body .ca-sel-bt{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border-radius:12px;background:#FFFFFF;border:1.5px solid #E6D6B4;color:#221E5C !important;font:800 14.5px/1.2 "Barlow",sans-serif;cursor:pointer;text-align:left;min-height:0;margin:0;box-shadow:none}
+.ca-sel li label input{width:20px;height:20px;accent-color:#4A46B8;flex:none}
+.ca-sel-bt:disabled{opacity:.7}
+.ca-sel-bt .ca-eq,.ca-sel-bt .ca-tag{margin-left:auto}
+.ca-pq{border:1.5px solid #CDB384;border-radius:14px;padding:8px 10px 10px;margin:0 0 10px;background:#FFFFFF}
+.ca-pq legend{display:flex;align-items:center;gap:8px;font:900 13px/1 "Barlow",sans-serif;color:#221E5C;padding:0 4px}
+.ca-pq legend .ca-x{width:24px;height:24px;font-size:14px}
+.ca-pq textarea{width:100%;box-sizing:border-box;border:1.5px solid #CDB384;border-radius:10px;padding:8px;font:700 14px/1.3 "Barlow",sans-serif;color:#221E5C;background:#FFFDF8;resize:vertical}
+.ca-op{display:flex;align-items:center;gap:6px;margin-top:6px}
+.ca-op b{width:16px;font:900 13px/1 "Barlow",sans-serif;color:#221E5C}
+.ca-op input[type=radio]{width:20px;height:20px;accent-color:#0E7F4C;flex:none;margin:0}
+.ca-op input[type=text]{flex:1;min-width:0;border:1.5px solid #CDB384;border-radius:10px;padding:7px 8px;font:700 14px/1.2 "Barlow",sans-serif;color:#221E5C;background:#FFFDF8}
+/* letras pequenas: o tema do jogo deixa <small> clarinho; aqui dentro dos cartões creme elas ficam escuras */
+html body .ca .ca-card small,html body .ca .ca-card .ca-pl-n small,html body .ca .ca-card .ca-pl-t small{color:#4A4270 !important;opacity:1 !important}
+html body .ca .ca-card.ca-eqcard small,html body .ca .ca-card.ca-eqcard p,html body .ca .ca-card.ca-eqcard b,html body .ca .ca-card.ca-eqcard h3{color:#FFFFFF !important;opacity:1 !important}
+html body .ca .ca-card span{opacity:1}
+html body .ca .ca-ic{display:grid !important;place-items:center;width:40px;height:40px;font:400 22px/1 system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif !important;color:#221E5C}
+/* ===== casca: no celular fica como antes; no notebook vira sistema com menu lateral ===== */
+.ca-side-top,.ca-side-eq,.ca-mhead,.ca-ab-ic,.ca-so-desk{display:none}
+.ca-g>.ca-card+.ca-card{margin-top:0}
+.ca-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ca-cinza{font:600 13px/1.3 "Barlow",sans-serif;color:#5A5080}
+html body .result-area.ca.ca-desk{max-width:1440px !important;width:calc(100% - 48px) !important;margin:0 auto;padding-top:20px}
+.ca-desk .ca-cel{display:none}
+.ca-desk .ca-shell{display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px;align-items:start}
+.ca-desk .ca-side{position:sticky;top:92px;background:rgba(22,18,78,.78);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(10,6,40,.35)}
+.ca-desk .ca-side-top{display:flex;gap:10px;align-items:center;padding:2px 4px 14px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:12px}
+.ca-side-ic{flex:none;width:46px;height:46px;display:grid;place-items:center}
+.ca-side-ic svg{width:46px;height:46px}
+html body .ca-side-top b{display:block;font:900 18px/1.1 "Barlow",sans-serif;color:#FFFFFF !important}
+html body .ca-side-top small{display:block;font:700 12.5px/1.3 "Barlow",sans-serif;color:#DDDAFF !important;margin-top:3px}
+.ca-desk .ca-side-eq{display:block;background:var(--c);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+html body .ca-side-eq small{display:block;font:900 11px/1 "Barlow",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#FFFFFF !important;opacity:.95}
+html body .ca-side-eq b{display:block;font:900 16px/1.2 "Barlow",sans-serif;color:#FFFFFF !important;margin:4px 0 2px}
+html body .ca-side-eq span{display:block;font:700 13px/1.3 "Barlow",sans-serif;color:#FFFFFF !important}
+.ca-desk .ca-abas{flex-direction:column;overflow:visible;padding:0;margin:0;gap:4px}
+html body .ca-desk .ca-abas button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:11px 12px;font:800 15px/1.1 "Barlow",sans-serif;color:#FFFFFF !important;box-shadow:none}
+html body .ca-desk .ca-abas button:hover{background:rgba(255,255,255,.12)}
+html body .ca-desk .ca-abas button.on{background:#FFFFFF;color:#221E5C !important;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.ca-desk .ca-ab-ic{display:grid;place-items:center;width:22px;height:22px;flex:none}
+.ca-desk .ca-mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 16px}
+html body .ca-mhead small{display:block;font:900 12px/1 "Barlow",sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#DDDAFF !important}
+html body .ca-mhead h2{margin:6px 0 4px;font:900 32px/1.1 "Barlow",sans-serif;color:#FFFFFF !important;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html body .ca-mhead p{margin:0;font:600 15px/1.35 "Barlow",sans-serif;color:#ECEAFF !important}
+html body .ca-mhead .ca-atual{flex:none;background:#FFFFFF}
+.ca-desk .ca-so-desk{display:block}
+.ca-desk .ca-g{display:grid;gap:16px;align-items:start;margin-bottom:16px}
+.ca-desk .ca-g>.ca-card{margin:0}
+.ca-desk .ca-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ca-desk .ca-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ca-desk .ca-g-pl{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.ca-desk .ca-g-qr{grid-template-columns:minmax(320px,440px) minmax(0,1fr)}
+.ca-desk .ca-chips{flex-wrap:wrap;overflow:visible}
+/* placar: cartões das equipes */
+.ca-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+html body .ca-kpi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#FFFBF0;color:#221E5C !important;border:0;border-top:6px solid var(--c);border-radius:18px;padding:14px 16px 16px;box-shadow:0 4px 0 #D9C49A,0 8px 18px rgba(20,10,60,.18);cursor:pointer;min-height:0;margin:0;font-family:inherit}
+html body .ca-kpi:hover{transform:translateY(-2px)}
+.ca-kpi-pos{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#FFFFFF !important;display:grid;place-items:center;font:900 14px/1 "Barlow",sans-serif}
+html body .ca-kpi small{font:700 12.5px/1.3 "Barlow",sans-serif;color:#4A4270 !important;padding-right:40px}
+.ca-kpi b{font:900 18px/1.2 "Barlow",sans-serif;color:#221E5C}
+.ca-kpi strong{font:900 34px/1.05 "Barlow",sans-serif;color:#221E5C;margin-top:6px}
+.ca-kpi-bar{display:block;width:100%;height:8px;border-radius:8px;background:#E9DEC6;margin-top:8px;overflow:hidden}
+.ca-kpi-bar i{display:block;height:100%;background:var(--c);border-radius:8px}
+/* tabelas */
+.ca-tabwrap{overflow-x:auto;margin:0 -4px}
+.ca-tab{width:100%;border-collapse:separate;border-spacing:0;font-family:"Barlow",sans-serif}
+.ca-tab thead th{text-align:left;font:900 12px/1.2 "Barlow",sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#4A4270;padding:10px;border-bottom:2px solid #E1CFA8;white-space:nowrap}
+.ca-tab td,.ca-tab tbody th{padding:11px 10px;border-bottom:1px solid #EEE2C8;font:600 14px/1.3 "Barlow",sans-serif;color:#221E5C;text-align:left;vertical-align:middle}
+.ca-tab tbody th{font-weight:900;white-space:nowrap}
+.ca-tab tbody tr:hover td,.ca-tab tbody tr:hover th{background:#F7F0E0}
+.ca-tab:not(.ca-tab-ag):not(.ca-tab-ger) td,.ca-tab:not(.ca-tab-ag):not(.ca-tab-ger) thead th:not(:first-child){text-align:right}
+.ca-tab td.tot{font-weight:900;font-size:16px}
+.ca-tab .ca-dot{margin-right:8px;vertical-align:-1px}
+.ca-tab td b{display:block;font:900 14.5px/1.25 "Barlow",sans-serif;color:#221E5C}
+.ca-tab td b+span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770;margin-top:2px}
+.ca-tab-ag tr.prox td{background:#F1EFFF}
+.ca-tab-ag tr.prox td:first-child{box-shadow:inset 4px 0 0 #4A46B8}
+.ca-tab .ca-ag-fr{margin:0}
+.ca-td-d{white-space:nowrap}
+.ca-td-ac{white-space:nowrap;text-align:right !important}
+.ca-td-ac .ca-bt,.ca-td-ac .ca-bt2{margin-left:6px !important}
+.ca-lan{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:8px;background:var(--c);color:#FFFFFF !important;font:800 12px/1.35 "Barlow",sans-serif;white-space:nowrap}
+/* próximas programações */
+.ca-mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ca-mini li{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #E6D6B4;border-radius:12px;padding:8px 10px}
+.ca-mini-d{flex:none;width:46px;padding:5px 0;border-radius:10px;background:#2E2A7A;color:#E4E2FF !important;text-align:center;font:800 11px/1.1 "Barlow",sans-serif;text-transform:uppercase}
+.ca-mini-d b{display:block;font:900 18px/1 "Barlow",sans-serif;color:#FFFFFF !important}
+.ca-mini li>div{flex:1;min-width:0}
+.ca-mini li>div b{display:block;font:900 14px/1.2 "Barlow",sans-serif;color:#221E5C}
+.ca-mini li>div span{display:block;font:600 12.5px/1.3 "Barlow",sans-serif;color:#3F3770}
+/* equipe: grade */
+.ca-desk .ca-eqgrid{columns:2;column-gap:16px}
+.ca-desk .ca-eqgrid>.ca-card{break-inside:avoid;margin:0 0 16px;display:block}
+.ca-desk .ca-eqgrid>.ca-eqcard,.ca-desk .ca-eqgrid>.ca-aviso{column-span:all}
+.ca-desk .ca-membros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ca-desk .ca-ger-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ca-desk .ca-qr-box{width:280px}
+/* o tema do jogo pinta tabelas de cinza com letra clara: aqui dentro do cartão creme elas ficam claras com letra escura */
+html body .ca .ca-tab,html body .ca .ca-tab thead,html body .ca .ca-tab tbody,html body .ca .ca-tab tr{background:transparent !important}
+html body .ca .ca-tab thead th{background:transparent !important;color:#4A4270 !important;white-space:normal;padding:8px;font-size:11.5px;line-height:1.15;vertical-align:bottom}
+html body .ca .ca-tab td,html body .ca .ca-tab tbody th{background:transparent !important;color:#221E5C !important;opacity:1 !important;padding:10px 8px}
+html body .ca .ca-tab tbody tr:hover td,html body .ca .ca-tab tbody tr:hover th{background:#F7F0E0 !important}
+html body .ca .ca-tab-ag tr.prox td{background:#F1EFFF !important}
+html body .ca .ca-tab td b{color:#221E5C !important}
+html body .ca .ca-tab td b+span{color:#3F3770 !important}
+html body .ca .ca-tab .ca-eq,html body .ca .ca-tab .ca-lan,html body .ca .ca-tab .ca-ag-fr span,html body .ca .ca-tab .ca-tag.ok,html body .ca .ca-tab .ca-tag.prox{color:#FFFFFF !important}
+html body .ca .ca-tab .ca-tag{color:#3B2E14 !important}
+html body .ca .ca-tab .ca-cinza{color:#5A5080 !important}
+.ca-card .ca-td-ac .ca-bt,.ca-card .ca-td-ac .ca-bt2{width:auto;margin-top:0}
+html body .ca-kpi small{padding-right:48px}
+@media (max-width:1399px){
+  .ca-desk .ca-g-pl{grid-template-columns:minmax(0,1fr)}
+  .ca-desk .ca-g-pl .ca-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1199px){
+  .ca-desk .ca-shell{grid-template-columns:220px minmax(0,1fr);gap:18px}
+  .ca-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ca-desk .ca-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ca-desk .ca-membros,.ca-desk .ca-ger-l{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1199px){
+  .ca-td-ac{white-space:normal}
+  html body .ca .ca-td-ac .ca-bt,html body .ca .ca-td-ac .ca-bt2{display:flex;width:100%;margin:0 0 6px !important}
+}
+@media (max-width:1199px){ html body .ca .ca-td-ac .ca-bt-sm{padding:6px 8px;font-size:12.5px} .ca-tab-ger .ca-td-ac{width:96px} }
+
+</style>
+<style>
 .cp.cp-breve .cp-pe{display:flex;justify-content:center;align-items:center}
 .cp.cp-breve.trancada{filter:none}
 .cp-breve-tx .ij{flex:none;width:calc(24*var(--u)) !important;height:calc(24*var(--u)) !important;min-width:0;min-height:0;margin-right:calc(8*var(--u))}
@@ -7694,7 +8057,7 @@ html body .trb .trb-prox:disabled{opacity:.45;box-shadow:none}
   <span class="nav-pilula" id="navPilula" aria-hidden="true"></span>
   <button type="button" data-tab="inicio"><span class="ic">🏠</span>Início</button>
   <button type="button" data-tab="mural"><span class="ic">📌</span>Mural</button>
-  <button type="button" data-tab="estudar" aria-label="Lição: estudar e fazer o quiz"><span class="ic" data-ic="licao" aria-hidden="true"></span>Lição</button>
+  <button type="button" data-tab="estudar" aria-label="Livros: a lição, a Bíblia e outros livros"><span class="ic" data-ic="licao" aria-hidden="true"></span>Livros</button>
   <button type="button" data-tab="ranking"><span class="ic">🏃‍♂️</span>Ranking</button>
   <button type="button" data-tab="missoes"><span class="ic">🗺️</span>Missões</button>
   <button type="button" data-tab="album"><span class="ic">📔</span>Álbum<b class="nav-n alb" id="navAlbumN" hidden></b><b class="nav-cd" id="navAlbumCd" hidden></b></button>
@@ -9681,6 +10044,382 @@ function modalNovaIgreja(igs, liberdade){
     };
   });
 }
+/* ============================================================
+   ESTUDAR › BÍBLIA — a Bíblia que o jogo já tem (Almeida, Bíblia Livre, Nova Bíblia Viva),
+   agora como um livro na estante: escolher livro → capítulo → ler, com anterior/próximo.
+   Quem é de igreja com a Casa Aberta vê também a leitura do Ano Bíblico de hoje.
+   ============================================================ */
+let bibLivro = -1, bibCap = 0, bibTest = "nt";
+const bibUltimo = () => lsGet(KEY + ":bibUlt", null);
+function capaBiblia(){ return `<span class="capa gerada biblia-capa" aria-hidden="true"><svg viewBox="0 0 40 52" class="bib-cruz"><path d="M17 4h6v12h11v6H23v26h-6V22H6v-6h11z" fill="url(#bibOuro)"/><defs><linearGradient id="bibOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#E0A93B"/></linearGradient></defs></svg><span><small>Bíblia</small><b>Sagrada</b></span><i class="bib-i"></i></span>`; }
+function htmlLivroBiblia(){
+  const u = bibUltimo();
+  return `<button type="button" class="livro biblia" id="abrirBiblia">${capaBiblia()}<span class="livro-tx"><b>Bíblia</b><small>Almeida · Bíblia Livre · Nova Bíblia Viva</small><small>${u && BB_LIVROS[u.l] ? "Você parou em " + esc(BB_LIVROS[u.l][0] + " " + u.c) : "Leia qualquer livro e capítulo"}</small><span class="badge">Ler a Bíblia</span></span></button>`;
+}
+function telaBiblia(){
+  estudoVista = "biblia";
+  if(bibLivro >= 0 && bibCap > 0) return telaBibliaCap();
+  if(bibLivro >= 0) return telaBibliaCaps();
+  const u = bibUltimo(), ini = bibTest === "nt" ? 39 : 0, fim = bibTest === "nt" ? 66 : 39;
+  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros")}${cabPagina("Livros", "66 livros", "Bíblia", "Escolha o livro e o capítulo para ler.")}
+    <div id="bibAB"></div>
+    ${u && BB_LIVROS[u.l] ? `<section class="ca-card bib-cont"><div><small>Continuar lendo</small><b>${esc(BB_LIVROS[u.l][0])} ${u.c}</b></div><button type="button" class="ca-bt ca-bt-sm" id="bibCont">Continuar</button></section>` : ""}
+    <div class="ca-chips" role="tablist" aria-label="Testamento"><button type="button" role="tab" data-bibt="at" class="${bibTest === "at" ? "on" : ""}" aria-selected="${bibTest === "at"}" style="--c:#4A46B8">Antigo Testamento</button><button type="button" role="tab" data-bibt="nt" class="${bibTest === "nt" ? "on" : ""}" aria-selected="${bibTest === "nt"}" style="--c:#4A46B8">Novo Testamento</button></div>
+    <section class="ca-card"><div class="bib-livros">${BB_LIVROS.slice(ini, fim).map((l, k) => `<button type="button" data-bibl="${ini + k}"><b>${esc(l[0])}</b><small>${BB_CAPS[ini + k]} cap.</small></button>`).join("")}</div></section></div>`;
+  $("bibVolta").onclick = () => { estudoVista = "livros"; bibLivro = -1; bibCap = 0; window.scrollTo(0, 0); telaEstudarLivros(); };
+  const c = $("bibCont"); if(c) c.onclick = () => { bibLivro = u.l; bibCap = u.c; window.scrollTo(0, 0); telaBibliaCap(); };
+  app.querySelectorAll("[data-bibt]").forEach(b => b.onclick = () => { bibTest = b.dataset.bibt; tocar("toque"); telaBiblia(); });
+  app.querySelectorAll("[data-bibl]").forEach(b => b.onclick = () => { tocar("toque"); bibLivro = +b.dataset.bibl; bibCap = 0; window.scrollTo(0, 0); telaBibliaCaps(); });
+  bibLeituraAnoBiblico($("bibAB"));
+}
+/* Casa Aberta: a leitura do Ano Bíblico de hoje (ou o próximo dia de leitura) */
+async function bibLeituraAnoBiblico(box){
+  if(!box || typeof caAtivo !== "function" || !caAtivo()) return;
+  try{
+    if(!CA || CA.ig !== minhaIgreja()){ const salva = caIgOutra; caIgOutra = null; await caCarregar(); caIgOutra = salva; }
+    if(!CA || !CA.doc) return;
+    const cont = await caConteudo("anobiblico");
+    let ref = null, dia = hoje();
+    for(let i = 0; i < 7 && !ref; i++){ const d = caSoma(hoje(), i), l = caLeiturasAB(cont, caDomingo(d)).find(x => x.dia === d); if(l){ ref = l.ref; dia = d; } }
+    if(!ref || !box.isConnected) return;
+    box.innerHTML = `<section class="ca-card bib-ab"><div><small>Ano Bíblico · ${dia === hoje() ? "leitura de hoje" : caDataCurta(dia)}</small><b>${esc(ref)}</b></div><button type="button" class="ca-bt ca-bt-sm" id="bibABler">Ler agora</button></section>`;
+    box.querySelector("#bibABler").onclick = () => { const r = bbAcharRefs(ref)[0]; if(!r) return; bibLivro = r.livro; bibCap = r.cap; window.scrollTo(0, 0); telaBibliaCap(); };
+  }catch(e){ console.warn("ano bíblico", e); }
+}
+function telaBibliaCaps(){
+  estudoVista = "biblia";
+  const l = BB_LIVROS[bibLivro], n = BB_CAPS[bibLivro];
+  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os livros da Bíblia")}${cabPagina("Bíblia", n + (n === 1 ? " capítulo" : " capítulos"), esc(l[0]), "Toque no capítulo para ler.")}
+    <section class="ca-card"><div class="bib-caps">${Array.from({ length: n }, (_, i) => `<button type="button" data-bibc="${i + 1}" aria-label="${esc(l[0])} ${i + 1}">${i + 1}</button>`).join("")}</div></section></div>`;
+  $("bibVolta").onclick = () => { bibLivro = -1; window.scrollTo(0, 0); telaBiblia(); };
+  app.querySelectorAll("[data-bibc]").forEach(b => b.onclick = () => { tocar("toque"); bibCap = +b.dataset.bibc; window.scrollTo(0, 0); telaBibliaCap(); });
+}
+async function telaBibliaCap(){
+  estudoVista = "biblia";
+  const li = bibLivro, ca = bibCap, l = BB_LIVROS[li], n = BB_CAPS[li];
+  lsSet(KEY + ":bibUlt", { l: li, c: ca });
+  const ant = ca > 1 ? [li, ca - 1] : li > 0 ? [li - 1, BB_CAPS[li - 1]] : null, prox = ca < n ? [li, ca + 1] : li < 65 ? [li + 1, 1] : null;
+  const nomeDe = x => x ? BB_LIVROS[x[0]][0] + " " + x[1] : "";
+  let ver = bibVersaoAtual();
+  app.innerHTML = `<div class="estudo-area bib">${botaoVoltar("bibVolta", "os capítulos")}${cabPagina("Bíblia", esc(BB_VERSOES[ver].nome), esc(l[0] + " " + ca), "")}
+    <div class="ca-chips bib-ver" role="tablist" aria-label="Versão da Bíblia">${Object.keys(BB_VERSOES).map(k => `<button type="button" role="tab" data-bibv="${k}" class="${k === ver ? "on" : ""}" aria-selected="${k === ver}" style="--c:#4A46B8">${BB_VERSOES[k].nome}</button>`).join("")}</div>
+    <section class="ca-card bib-txt" id="bibTxt"><p class="ca-nota">Abrindo ${esc(l[0] + " " + ca)}…</p></section>
+    <div class="bib-nav">${ant ? `<button type="button" class="ca-bt2" id="bibAnt">‹ ${esc(nomeDe(ant))}</button>` : "<span></span>"}${prox ? `<button type="button" class="ca-bt" id="bibProx">${esc(nomeDe(prox))} ›</button>` : ""}</div></div>`;
+  $("bibVolta").onclick = () => { bibCap = 0; window.scrollTo(0, 0); telaBibliaCaps(); };
+  const vai = x => { tocar("toque"); bibLivro = x[0]; bibCap = x[1]; window.scrollTo(0, 0); telaBibliaCap(); };
+  if(ant) $("bibAnt").onclick = () => vai(ant);
+  if(prox) $("bibProx").onclick = () => vai(prox);
+  app.querySelectorAll("[data-bibv]").forEach(b => b.onclick = () => { if(b.dataset.bibv === ver) return; lsSet(KEY + ":bbVer", b.dataset.bibv); telaBibliaCap(); });
+  const box = $("bibTxt");
+  try{
+    const livro = await bbLivro(li, ver), cap = livro && livro[ca - 1];
+    if(!cap) throw new Error("capítulo");
+    if(!box.isConnected || bibLivro !== li || bibCap !== ca) return;
+    const V = BB_VERSOES[ver];
+    box.innerHTML = `<div class="bib-vs">${cap.map((t, i) => `<p><sup>${i + 1}</sup>${esc(t)}</p>`).join("")}</div>
+      <p class="bib-cred">${V.link ? `<a href="${V.link}" target="_blank" rel="noopener">${esc(V.cred)}</a>` : esc(V.cred)}</p>`;
+  }catch(e){ if(box.isConnected) box.innerHTML = `<p class="erro">Não deu para abrir o texto agora. Confira a internet e tente de novo.</p>`; }
+}
+function bibVersaoAtual(){ return bbVersao(); }
+
+/* ===== v294: aba "Livros" (antes Lição/Estudar) com 3 abas: Lição Jovem · Bíblia · Livros para ler =====
+   - Lição Jovem: os livros dos trimestres (como antes).
+   - Bíblia: a Bíblia do jogo.
+   - Livros para ler: "O Desejado de Todas as Nações" e outros que o admin cadastrar em Admin › Livros.
+     A leitura abre no site oficial e gratuito (Ellen G. White Writings); aqui a pessoa marca os capítulos lidos
+     (guardado no aparelho). */
+let estanteAba = lsGet(KEY + ":estanteAba", "licao");
+const LIVROS_LER_BASE = [
+  { id: "dtn", titulo: "O Desejado de Todas as Nações", autor: "Ellen G. White", caps: 87, link: "https://m.egwwritings.org/pt/book/1813", cor: "#7A1F2B", cor2: "#2A0B10", sobre: "A vida de Jesus, do nascimento à ascensão." }
+];
+function livrosLer(){
+  const extra = (Array.isArray(CONFIG.livrosLer) ? CONFIG.livrosLer : []).filter(e => e && e.id);
+  const soLink = e => { const x = Object.assign({}, e); delete x.paginas; delete x.capitulos; return x; };
+  const base = LIVROS_LER_BASE.map(b => { const x = Object.assign({}, b, soLink(extra.find(e => e.id === b.id) || {})); x.link = b.link; x.caps = b.caps; return x; });
+  return base.concat(extra.filter(e => !LIVROS_LER_BASE.some(b => b.id === e.id)).map(soLink).filter(e => e.link)).filter(l => !l.oculto);
+}
+const lerFeitos = id => { const v = lsGet(KEY + ":ler:" + id, []); return Array.isArray(v) ? v : []; };
+function capaLer(l){
+  if(l.capa) return `<span class="capa"><img src="${esc(l.capa)}" alt="Capa de ${esc(l.titulo)}"></span>`;
+  return `<span class="capa gerada ler-capa" style="--c:${esc(l.cor || "#3B3790")};--c2:${esc(l.cor2 || "#16144A")}" aria-hidden="true"><small>${esc(l.autor || "")}</small><b>${esc(l.titulo)}</b></span>`;
+}
+function htmlLivroLer(l){
+  const cs = lerCapitulos(l).filter(c => c.n), fe = new Set(lerFeitos(l.id)), n = cs.filter(c => fe.has(c.n)).length, caps = cs.length;
+  return `<button type="button" class="livro" data-ler="${esc(l.id)}">${capaLer(l)}<span class="livro-tx"><b>${esc(l.titulo)}</b><small>${esc(l.autor || "")}</small>${caps ? `<small>${n} de ${caps} capítulos lidos</small>` : ""}<span class="badge sala-ativa">${n ? "Continuar" : "Começar a ler"}</span></span></button>`;
+}
+function telaEstudarLivros(){
+  estudoVista = "livros";
+  if(["licao", "biblia", "ler"].indexOf(estanteAba) < 0) estanteAba = "licao";
+  const tris = trimestresComLicao(), ler = livrosLer();
+  const ABAS = { licao: "Lição Jovem", biblia: "Bíblia", ler: "Livros para ler" };
+  const conta = { licao: tris.length, biblia: 1, ler: ler.length };
+  const sub = { licao: "Toque na capa para ver as lições. Em cada uma você estuda e faz o quiz.", biblia: "Leia qualquer livro e capítulo, em três versões.", ler: "Abra o livro e marque os capítulos que você já leu." };
+  const corpo = estanteAba === "licao" ? estanteDeLivros(tris)
+    : estanteAba === "biblia" ? `<div class="livros um bib-estante">${htmlLivroBiblia()}</div>`
+    : (ler.length ? `<div class="livros ${ler.length === 1 ? "um" : ""} ler-estante">${ler.map(htmlLivroLer).join("")}</div>` : `<p class="vazio">Nenhum livro por enquanto.</p>`);
+  app.innerHTML = `<div class="estudo-area">${cabPagina("Livros", conta[estanteAba] + " " + (conta[estanteAba] === 1 ? "livro" : "livros"), "Qual livro você quer abrir?", sub[estanteAba])}
+    <div class="tabs est-abas" role="tablist" aria-label="Tipo de livro">${Object.keys(ABAS).map(k => `<button type="button" role="tab" data-esa="${k}" aria-selected="${k === estanteAba}">${ABAS[k]}</button>`).join("")}</div>
+    <section class="panel pg-card">${corpo}</section></div>`;
+  app.querySelectorAll("[data-esa]").forEach(b => b.onclick = () => { if(b.dataset.esa === estanteAba) return; estanteAba = b.dataset.esa; lsSet(KEY + ":estanteAba", estanteAba); if(typeof tocar === "function") tocar("toque"); telaEstudarLivros(); });
+  const _bib = $("abrirBiblia"); if(_bib) _bib.onclick = () => { tocar("toque"); estudoVista = "biblia"; bibLivro = -1; bibCap = 0; window.scrollTo(0, 0); telaBiblia(); };
+  app.querySelectorAll("[data-tri]").forEach(b => b.onclick = async () => { if(!(await abrirLivro(b, b.dataset.tri))) return; estudoTri = b.dataset.tri; estudoVista = "licoes"; window.scrollTo(0, 0); telaEstudarLicoes(); });
+  app.querySelectorAll("[data-ler]").forEach(b => b.onclick = () => { tocar("toque"); estudoVista = "ler"; lerLivroId = b.dataset.ler; window.scrollTo(0, 0); telaLivroLer(); });
+}
+let lerLivroId = "", lerCapN = null;
+const _capaBibliaDesenhada = capaBiblia;
+capaBiblia = function(){ return CONFIG.bibliaCapa ? `<span class="capa"><img src="${esc(CONFIG.bibliaCapa)}" alt="Capa da Bíblia"></span>` : _capaBibliaDesenhada(); };
+/* capítulos de um livro: os importados (com páginas) ou 1..caps (livro só com link) */
+function lerCapitulos(l){
+  if(Array.isArray(l.capitulos) && l.capitulos.length) return l.capitulos;
+  return Array.from({ length: +l.caps || 0 }, (_, k) => ({ n: k + 1, t: "" }));
+}
+function telaLivroLer(){
+  const l = livrosLer().find(x => x.id === lerLivroId);
+  if(!l){ estudoVista = "livros"; return telaEstudarLivros(); }
+  if(lerCapN !== null && l.paginas) return telaLerCapitulo(l, lerCapN);
+  estudoVista = "ler";
+  const caps = lerCapitulos(l), feitos = new Set(lerFeitos(l.id)), proxC = caps.find(c => !feitos.has(c.n)), prox = proxC ? proxC.n : null;
+  const contaveis = caps.filter(c => c.n), lidos = contaveis.filter(c => feitos.has(c.n)).length, pct = contaveis.length ? Math.round(100 * lidos / contaveis.length) : 0, dentro = !!l.paginas;
+  const nomeCap = c => c.t ? c.t : (c.n === 0 ? "Início" : "Capítulo " + c.n);
+  app.innerHTML = `<div class="estudo-area ler">${botaoVoltar("lerVolta", "os livros")}
+    <div class="livro-topo">${capaLer(l)}${cabPagina("Livros para ler", esc(l.autor || ""), esc(l.titulo), esc(l.sobre || ""))}</div>
+    <section class="panel ler-acao">
+      ${contaveis.length ? `<div class="ler-prog"><div><small>Seu progresso</small><b>${lidos} de ${contaveis.length} capítulos</b></div><span class="ler-barra"><i style="width:${pct}%"></i></span></div>` : ""}
+      ${dentro ? `<button type="button" class="btn btn-main ler-abrir" id="lerCont">${lidos && proxC ? "Continuar: " + esc(nomeCap(proxC)) : proxC ? "Começar a ler" : "Ler de novo"}</button>`
+        : l.link ? `<a class="btn btn-main ler-abrir" href="${esc(l.link)}" target="_blank" rel="noopener">${prox !== null && lidos ? "Continuar a leitura · capítulo " + prox : "Ler o livro"}</a>
+      <p class="ler-nota">A leitura abre no site oficial e gratuito ${/egwwritings/.test(l.link) ? "Ellen G. White Writings" : ""}. Depois volte aqui e marque o capítulo que você leu.</p>` : `<p class="ler-nota">Este livro ainda não foi importado.</p>`}
+    </section>
+    ${caps.length ? (dentro
+      ? `<section class="panel"><h3 class="h3" style="margin-top:0">Capítulos</h3><div class="ler-lista">${caps.map(c => `<button type="button" data-capler="${c.n}" class="${feitos.has(c.n) ? "ok" : ""}${proxC && c.n === proxC.n ? " prox" : ""}"><span class="ler-n">${feitos.has(c.n) ? "✓" : esc(c.n === 0 ? "•" : String(c.n))}</span><span class="ler-t"><b>${esc(nomeCap(c))}</b><small>${c.p1 > c.p0 ? (c.p1 - c.p0 + 1) + " páginas" : "1 página"}</small></span></button>`).join("")}</div></section>`
+      : `<section class="panel"><h3 class="h3" style="margin-top:0">Capítulos</h3><p class="ler-nota" style="margin-top:0">Toque no número para marcar ou desmarcar como lido.</p>
+      <div class="ler-caps">${caps.map(c => `<button type="button" data-cap="${c.n}" class="${feitos.has(c.n) ? "ok" : ""}${c.n === prox ? " prox" : ""}" aria-pressed="${feitos.has(c.n)}" aria-label="Capítulo ${c.n}${feitos.has(c.n) ? ", lido" : ""}">${c.n}</button>`).join("")}</div></section>`) : ""}
+  </div>`;
+  $("lerVolta").onclick = () => { estudoVista = "livros"; window.scrollTo(0, 0); telaEstudarLivros(); };
+  const cont = $("lerCont"); if(cont) cont.onclick = () => { lerCapN = (proxC || caps[0] || {}).n; window.scrollTo(0, 0); telaLivroLer(); };
+  app.querySelectorAll("[data-capler]").forEach(b => b.onclick = () => { lerCapN = +b.dataset.capler; window.scrollTo(0, 0); telaLivroLer(); });
+  app.querySelectorAll("[data-cap]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.cap, s = new Set(lerFeitos(l.id));
+    if(s.has(i)) s.delete(i); else { s.add(i); if(typeof tocar === "function") tocar("certo"); }
+    lsSet(KEY + ":ler:" + l.id, [...s].sort((a, c) => a - c));
+    const y = window.scrollY; telaLivroLer(); window.scrollTo(0, y);
+  });
+}
+/* páginas de um capítulo: baixadas uma vez e guardadas no aparelho até o livro ser importado de novo */
+async function lerPaginas(l, n){
+  const chave = "pag:ler-" + l.id + "|" + n, c = await GUARDA.get(chave);
+  if(c && c.v === l.v) return c.lista;
+  const lista = await DB.listarPaginas("ler-" + l.id, n);
+  GUARDA.set(chave, { v: l.v, lista });
+  return lista;
+}
+function telaLerCapitulo(l, n){
+  estudoVista = "ler";
+  const caps = lerCapitulos(l), k = caps.findIndex(c => c.n === n);
+  if(k < 0){ lerCapN = null; return telaLivroLer(); }
+  const c = caps[k], ant = caps[k - 1], prox = caps[k + 1], lido = lerFeitos(l.id).includes(c.n);
+  const nome = c.t || (c.n === 0 ? "Início" : "Capítulo " + c.n);
+  app.innerHTML = `<div class="estudo-area ler ler-cap">${botaoVoltar("lerCapVolta", "os capítulos")}
+    ${cabPagina(esc(l.titulo), c.n ? "Capítulo " + c.n + " de " + caps.filter(x => x.n).length : "", esc(nome), "")}
+    <div class="paginas ler-pgs" id="lerPgs"><p class="vazio">Carregando as páginas…</p></div>
+    <div class="ler-fim">
+      <button type="button" class="btn ${lido ? "btn-ghost" : "btn-main"}" id="lerLido">${lido ? "✓ Capítulo lido" : "Marcar como lido"}${!lido && prox ? " e ir para o próximo" : ""}</button>
+      <div class="ler-navc">${ant ? `<button type="button" class="btn btn-ghost btn-sm" id="lerAnt">‹ Anterior</button>` : "<span></span>"}${prox ? `<button type="button" class="btn btn-ghost btn-sm" id="lerProx">Próximo ›</button>` : "<span></span>"}</div>
+    </div></div>`;
+  const ir = m => { lerCapN = m; window.scrollTo(0, 0); telaLivroLer(); };
+  $("lerCapVolta").onclick = () => { lerCapN = null; window.scrollTo(0, 0); telaLivroLer(); };
+  if($("lerAnt")) $("lerAnt").onclick = () => ir(ant.n);
+  if($("lerProx")) $("lerProx").onclick = () => ir(prox.n);
+  $("lerLido").onclick = () => {
+    const s = new Set(lerFeitos(l.id));
+    if(s.has(c.n)){ s.delete(c.n); lsSet(KEY + ":ler:" + l.id, [...s].sort((a, b) => a - b)); return telaLerCapitulo(l, n); }
+    s.add(c.n); lsSet(KEY + ":ler:" + l.id, [...s].sort((a, b) => a - b)); if(typeof tocar === "function") tocar("certo");
+    if(prox) ir(prox.n); else { aviso("Parabéns! Você terminou o livro 🎉"); lerCapN = null; window.scrollTo(0, 0); telaLivroLer(); }
+  };
+  lerPaginas(l, c.n).then(lista => {
+    const box = $("lerPgs"); if(!box || lerCapN !== n) return;
+    box.innerHTML = lista.length ? lista.map((p, i) => `<figure class="pg ler-pg"><div class="ler-pgw" data-lpi="${i}" role="button" tabindex="0" aria-label="Abrir a página ${i + 1} em tela cheia"><img src="${p.img}" alt="Página ${i + 1} do capítulo" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></div></figure>`).join("") : `<p class="vazio">As páginas deste capítulo não foram encontradas.</p>`;
+    box.querySelectorAll("[data-lpi]").forEach(w => { const i = +w.dataset.lpi; try{ bbCamadaRefs(w, lista[i]); }catch(e){}
+      w.onclick = () => lerTelaCheia(lista, i); w.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); lerTelaCheia(lista, i); } }; });
+    if(lista.length && !$("lerDica")){ const d = document.createElement("p"); d.id = "lerDica"; d.className = "ler-dica"; d.textContent = "Toque na página para abrir em tela cheia. As referências em azul abrem o versículo."; box.parentNode.insertBefore(d, box); }
+  }).catch(e => { const box = $("lerPgs"); if(box) box.innerHTML = `<p class="erro">Não deu para carregar: ${esc(erroMsg(e))}</p>`; });
+}
+
+/* página em tela cheia, com zoom (dois dedos, Ctrl + roda ou toque duplo), links dos versículos e setas para passar a página */
+function lerTelaCheia(lista, i){
+  const lb = document.createElement("div"); lb.className = "lb ler-lb";
+  document.body.appendChild(lb); document.body.style.overflow = "hidden";
+  const fechar = () => { lb.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", tecla); };
+  const ir = k => { if(k < 0 || k >= lista.length) return; fechar(); lerTelaCheia(lista, k); };
+  const tecla = e => { if(e.key === "Escape") fechar(); else if(e.key === "ArrowRight") ir(i + 1); else if(e.key === "ArrowLeft") ir(i - 1); };
+  lb.innerHTML = `<button class="fechar" type="button" aria-label="Fechar">✕</button>
+    <div class="ler-lbpg"><img src="${lista[i].img}" alt="Página ${i + 1} de ${lista.length}"></div>
+    <div class="ler-lbnav"><button type="button" data-lbv="-1" ${i ? "" : "disabled"} aria-label="Página anterior">‹</button><span>${i + 1} / ${lista.length}</span><button type="button" data-lbv="1" ${i < lista.length - 1 ? "" : "disabled"} aria-label="Próxima página">›</button></div>`;
+  const folha = lb.querySelector(".ler-lbpg");
+  try{ bbCamadaRefs(folha, lista[i]); }catch(e){}
+  document.addEventListener("keydown", tecla);
+  lb.querySelector(".fechar").onclick = fechar;
+  lb.querySelectorAll("[data-lbv]").forEach(b => b.onclick = () => ir(i + +b.dataset.lbv));
+  ligarPinca(lb, folha, { larg0: "", pillEm: lb, dica: true });
+}
+
+/* ---------- Admin ---------- */
+async function lerGravarLista(lst){ await DB.salvarConfig({ livrosLer: lst }); CONFIG.livrosLer = lst; }
+function lerListaCfg(){ return Array.isArray(CONFIG.livrosLer) ? CONFIG.livrosLer.slice() : []; }
+function lerAtualizarEntrada(id, dados){ const lst = lerListaCfg(), i = lst.findIndex(x => x.id === id); const novo = Object.assign({}, i >= 0 ? lst[i] : { id }, dados); if(i >= 0) lst[i] = novo; else lst.push(novo); return lst; }
+
+/* Admin › Livros (capas): a capa dos livros para ler */
+const _admLivrosAntes = admLivros;
+admLivros = function(){
+  _admLivrosAntes();
+  const box = $("admC"); if(!box) return;
+  const extra = lerListaCfg(), novas = {};
+  const lista = livrosLer().concat(extra.filter(e => e.oculto).map(e => Object.assign({}, LIVROS_LER_BASE.find(b => b.id === e.id) || {}, e)));
+  const sec = document.createElement("section"); sec.className = "panel larga"; sec.id = "admLer";
+  sec.innerHTML = `<h3 class="h3">Capas da Bíblia e dos livros para ler</h3>
+    <p class="muted small" style="margin-top:0">A Bíblia (aba <b>Livros › Bíblia</b>) e os livros da aba <b>Livros › Livros para ler</b>.</p>
+    <div class="adm-livro" data-lerid="__biblia"><div data-prev>${capaBiblia()}</div><div>
+      <p class="pg-sobre" style="margin:0 0 6px"><b>Bíblia</b> · ${CONFIG.bibliaCapa ? "capa enviada" : "capa desenhada pelo jogo"}</p>
+      <div class="field"><label for="lc__biblia">Trocar a capa (imagem ou PDF)</label><input type="file" id="lc__biblia" data-lerarq accept="application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp"></div>
+      <p class="erro" data-erro></p>
+      <div class="adm-acoes"><button class="btn btn-main btn-sm" data-lersalvar>Salvar capa</button><button class="btn btn-ghost btn-sm" data-lersemcapa ${CONFIG.bibliaCapa ? "" : "disabled"}>Voltar para a capa desenhada</button></div></div></div>
+    ${lista.map(l => `<div class="adm-livro" data-lerid="${esc(l.id)}"><div data-prev>${capaLer(l)}</div><div>
+      <p class="pg-sobre" style="margin:0 0 6px"><b>${esc(l.titulo)}</b>${l.autor ? " · " + esc(l.autor) : ""}${l.paginas ? " · " + l.paginas + " páginas, " + lerCapitulos(l).length + " capítulos" : l.link ? " · leitura por link" : ""}${l.oculto ? " · escondido" : ""}</p>
+      <div class="field"><label for="lc${esc(l.id)}">Trocar a capa (imagem ou PDF)</label><input type="file" id="lc${esc(l.id)}" data-lerarq accept="application/pdf,image/png,image/jpeg,image/webp,.pdf,.png,.jpg,.jpeg,.webp"></div>
+      <p class="erro" data-erro></p>
+      <div class="adm-acoes"><button class="btn btn-main btn-sm" data-lersalvar>Salvar capa</button><button class="btn btn-ghost btn-sm" data-lersemcapa ${(extra.find(e => e.id === l.id) || {}).capa ? "" : "disabled"}>Tirar a capa enviada</button>
+      ${LIVROS_LER_BASE.some(b => b.id === l.id) ? `<button class="btn btn-ghost btn-sm" data-lerocul>${l.oculto ? "Mostrar no jogo" : "Esconder do jogo"}</button>` : `<button class="btn btn-ghost btn-sm" data-lertira>Tirar o livro</button>`}</div></div></div>`).join("")}`;
+  box.appendChild(sec);
+  sec.querySelectorAll("[data-lerid]").forEach(it => {
+    const id = it.dataset.lerid, erro = it.querySelector("[data-erro]");
+    it.querySelector("[data-lerarq]").onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if(!f) return; erro.textContent = "";
+      try{
+        if(f.type === "application/pdf" || /\.pdf$/i.test(f.name)){ erro.textContent = "Abrindo o PDF…"; await carregarPdfJs(); const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise; novas[id] = await renderizarPagina(pdf, 1, 360); erro.textContent = ""; }
+        else novas[id] = await redimensionarCapa(f);
+        it.querySelector("[data-prev]").innerHTML = `<span class="capa"><img src="${novas[id]}" alt="Capa nova"></span>`;
+      }catch(err){ erro.textContent = err.message || "Não deu para abrir o arquivo."; delete novas[id]; }
+    };
+    it.querySelector("[data-lersalvar]").onclick = async e => { if(!novas[id]){ erro.textContent = "Escolha a imagem da capa primeiro."; return; } const b = e.currentTarget; ocupado(b, true);
+      try{ if(id === "__biblia"){ await DB.salvarConfig({ bibliaCapa: novas[id] }); CONFIG.bibliaCapa = novas[id]; } else await lerGravarLista(lerAtualizarEntrada(id, { capa: novas[id] })); aviso("Capa salva"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); ocupado(b, false); } };
+    it.querySelector("[data-lersemcapa]").onclick = async () => { if(id === "__biblia"){ try{ await DB.salvarConfig({ bibliaCapa: "" }); CONFIG.bibliaCapa = ""; aviso("A Bíblia voltou para a capa desenhada"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } return; } try{ const lst = lerAtualizarEntrada(id, {}); const x = lst.find(y => y.id === id); delete x.capa; await lerGravarLista(lst); aviso("Capa tirada"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } };
+    const oc = it.querySelector("[data-lerocul]"); if(oc) oc.onclick = async () => { const atual = extra.find(x => x.id === id) || {}; try{ await lerGravarLista(lerAtualizarEntrada(id, { oculto: !atual.oculto })); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } };
+    const tr = it.querySelector("[data-lertira]"); if(tr) tr.onclick = async () => { if(!confirmarSimples("Tirar este livro do jogo? As páginas importadas também serão apagadas.")) return; try{ await lerGravarLista(extra.filter(x => x.id !== id)); DB.excluirPaginas("ler-" + id).catch(() => {}); aviso("Livro tirado"); admLivros(); }catch(err){ erro.textContent = erroMsg(err); } };
+  });
+};
+
+/* Admin › Importar livro: escolhe "Lição do trimestre" (o de sempre) ou "Livro para ler" */
+let admImpTipo = lsGet(KEY + ":admImpTipo", "licao");
+const _admLicaoAntes = admLicao;
+const _admLicaoSoTeste = function(){
+  if(admImpTipo === "ler") admImportarLer(); else _admLicaoAntes();
+  const box = $("admC"); if(!box) return;
+  const t = document.createElement("div"); t.className = "tabs imp-tipo"; t.setAttribute("role", "tablist"); t.setAttribute("aria-label", "O que importar");
+  t.innerHTML = `<button type="button" role="tab" data-imptipo="licao" aria-selected="${admImpTipo === "licao"}">📖 Lição do trimestre</button><button type="button" role="tab" data-imptipo="ler" aria-selected="${admImpTipo === "ler"}">📚 Livro para ler</button>`;
+  box.prepend(t);
+  t.querySelectorAll("[data-imptipo]").forEach(b => b.onclick = () => { if(b.dataset.imptipo === admImpTipo) return; admImpTipo = b.dataset.imptipo; lsSet(KEY + ":admImpTipo", admImpTipo); admLicao(); });
+};
+function admImportarLer(){
+  const livros = livrosLer().concat(lerListaCfg().filter(e => e.oculto).map(e => Object.assign({}, LIVROS_LER_BASE.find(b => b.id === e.id) || {}, e)));
+  $("admC").innerHTML = `<section class="panel larga"><h3 class="h3">Importar livro para ler</h3>
+    <p class="muted small" style="margin-top:0">Envie o PDF do livro. O site guarda cada página como imagem e separa os capítulos sozinho (procura "Capítulo 1", "Capítulo 2"…; se não achar, divide de 10 em 10 páginas). O livro aparece em <b>Livros › Livros para ler</b>, e a pessoa lê dentro do jogo e marca os capítulos lidos. Use só PDFs que a igreja tem direito de distribuir.</p>
+    <div class="adm-duo"><div class="adm-a">
+      <div class="field"><label for="lrQual">Livro</label><select id="lrQual"><option value="">Livro novo</option>${livros.map(l => `<option value="${esc(l.id)}">${esc(l.titulo)} (substituir)</option>`).join("")}</select></div>
+      <div class="field"><label for="lrT">Título</label><input type="text" id="lrT" maxlength="80"></div>
+      <div class="field"><label for="lrA">Autor</label><input type="text" id="lrA" maxlength="60"></div>
+      <div class="field"><label for="lrS">Sobre o livro (uma frase, opcional)</label><input type="text" id="lrS" maxlength="120"></div>
+    </div><div class="adm-b">
+      <div class="adm-origem"><strong>Enviar o PDF</strong><span>Livro inteiro em um PDF. Um livro de 500 páginas leva alguns minutos; deixe a tela aberta até terminar.</span>
+        <div class="field"><label for="lrPdf">Arquivo PDF do livro</label><input type="file" id="lrPdf" accept="application/pdf,.pdf"></div>
+        <div class="linha-sw"><div class="txt"><strong>Usar a primeira página como capa</strong><span>Dá para trocar depois em Livros (capas)</span></div><button class="switch" role="switch" aria-checked="true" id="lrCapa"></button></div>
+        <button class="btn btn-main" id="lrGo">Importar o livro</button></div>
+      <div class="adm-origem"><strong>Ou só um link</strong><span>Sem PDF: o botão "Ler" abre o link (um site oficial e gratuito) e a pessoa marca os capítulos.</span>
+        <div class="adm-campos"><div class="field"><label for="lrL">Link para ler</label><input type="text" inputmode="url" id="lrL" maxlength="300" placeholder="https://…"></div>
+        <div class="field"><label for="lrC">Capítulos</label><input type="number" id="lrC" min="0" max="300" inputmode="numeric"></div></div>
+        <button class="btn btn-ghost" id="lrLink">Salvar com link</button></div>
+    </div></div>
+    <p class="erro" id="lrErro"></p>
+    <div id="lrProg" hidden><div class="prog"><i id="lrBar"></i></div><div class="log" id="lrLog"></div></div>
+  </section>`;
+  const sel = $("lrQual"), erro = $("lrErro");
+  const preencher = () => { const l = livros.find(x => x.id === sel.value) || {}; $("lrT").value = l.titulo || ""; $("lrA").value = l.autor || ""; $("lrS").value = l.sobre || ""; $("lrL").value = l.link || ""; $("lrC").value = l.caps || ""; };
+  sel.onchange = preencher;
+  $("lrCapa").onclick = e => e.currentTarget.setAttribute("aria-checked", String(e.currentTarget.getAttribute("aria-checked") !== "true"));
+  const dadosBase = () => { const titulo = $("lrT").value.trim().replace(/\s+/g, " "); if(!titulo){ erro.textContent = "Escreva o título do livro."; return null; } return { id: sel.value || ("l" + Date.now().toString(36)), titulo, autor: $("lrA").value.trim(), sobre: $("lrS").value.trim() }; };
+  $("lrLink").onclick = async e => {
+    erro.textContent = ""; const d = dadosBase(); if(!d) return;
+    const link = $("lrL").value.trim(); if(!/^https:\/\//i.test(link)){ erro.textContent = "O link precisa começar com https://"; return; }
+    d.link = link; d.caps = Math.max(0, Math.min(300, parseInt($("lrC").value, 10) || 0));
+    const b = e.currentTarget; ocupado(b, true);
+    try{ await lerGravarLista(lerAtualizarEntrada(d.id, d)); aviso("Livro salvo"); sel.value = d.id; ocupado(b, false); admLicao(); }catch(err){ erro.textContent = erroMsg(err); ocupado(b, false); }
+  };
+  $("lrGo").onclick = async e => {
+    erro.textContent = ""; const d = dadosBase(); if(!d) return;
+    const f = $("lrPdf").files && $("lrPdf").files[0]; if(!f){ erro.textContent = "Escolha o arquivo PDF do livro."; return; }
+    const b = e.currentTarget, logEl = $("lrLog"), bar = $("lrBar"); ocupado(b, true); $("lrProg").hidden = false; logEl.innerHTML = "";
+    const log = t => { const p = document.createElement("div"); p.textContent = t; logEl.appendChild(p); logEl.scrollTop = logEl.scrollHeight; };
+    try{
+      const r = await importarLivroLer(f, d, { capa: $("lrCapa").getAttribute("aria-checked") === "true", log, bar: p => { bar.style.width = Math.round(p * 100) + "%"; } });
+      log(`✅ Pronto: "${d.titulo}" com ${r.paginas} páginas e ${r.caps} capítulos. Já aparece em Livros › Livros para ler.`);
+      aviso("Livro importado");
+    }catch(err){ log("⚠️ " + erroMsg(err)); erro.textContent = erroMsg(err); }
+    ocupado(b, false);
+  };
+}
+/* separa os capítulos: página que começa com "Capítulo N" (nas primeiras linhas) abre o capítulo N; sumário (várias na mesma página) é ignorado */
+function lerAcharCapitulos(textos){
+  const inicios = []; let ultimo = 0;
+  textos.forEach((t, i) => {
+    const linhas = String(t || "").split("\n").map(x => x.trim()).filter(Boolean);
+    const todas = linhas.filter(x => /^(Cap[íi]tulo|CAP[ÍI]TULO)\s+\d{1,3}\b/.test(x)).length;
+    if(todas > 1) return;                                            // sumário ou índice: várias linhas começando com "Capítulo N"
+    for(let k = 0; k < Math.min(4, linhas.length); k++){
+      const m = /^(?:Cap[íi]tulo|CAP[ÍI]TULO)\s+(\d{1,3})\b\s*[—–:.-]?\s*(.*)$/.exec(linhas[k]);
+      if(m){ const n = +m[1]; if(n > ultimo && n <= ultimo + 3){ let tit = m[2].replace(/[“”"]/g, "").trim(); if(!tit && linhas[k + 1] && linhas[k + 1].length < 70) tit = linhas[k + 1].replace(/[“”"]/g, "").trim(); inicios.push({ n, t: tit ? "Capítulo " + n + " — " + tit.slice(0, 70) : "", p: i + 1 }); ultimo = n; } break; }
+    }
+  });
+  return inicios;
+}
+async function importarLivroLer(file, d, o){
+  o.log("Abrindo o PDF…"); await carregarPdfJs();
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise, N = pdf.numPages;
+  if(N > 1500) throw new Error("O PDF tem páginas demais (" + N + "). O limite é 1500.");
+  o.log(`${N} páginas. Lendo o texto para achar os capítulos…`);
+  const textos = [];
+  for(let p = 1; p <= N; p++){
+    const tc = await (await pdf.getPage(p)).getTextContent(); let linha = "", ultY = null, pag = "";
+    tc.items.forEach(it => { const y = Math.round(it.transform[5]); if(ultY !== null && Math.abs(y - ultY) > 2){ pag += linha.trim() + "\n"; linha = ""; } linha += it.str + (it.hasEOL ? "\n" : ""); ultY = y; });
+    textos.push(pag + linha); if(p % 50 === 0){ o.log(`Lendo página ${p} de ${N}…`); o.bar(.1 * p / N); }
+  }
+  let ini = lerAcharCapitulos(textos), caps = [];
+  if(ini.length >= 2){
+    if(ini[0].p > 1) caps.push({ n: 0, t: "Início", p0: 1, p1: ini[0].p - 1 });
+    ini.forEach((c, k) => caps.push({ n: c.n, t: c.t, p0: c.p, p1: k + 1 < ini.length ? ini[k + 1].p - 1 : N }));
+    o.log(`${ini.length} capítulos encontrados.`);
+  } else {
+    for(let p = 1, k = 1; p <= N; p += 10, k++) caps.push({ n: k, t: `Páginas ${p} a ${Math.min(N, p + 9)}`, p0: p, p1: Math.min(N, p + 9) });
+    o.log(`Não achei "Capítulo 1, 2…" no texto: o livro foi dividido em ${caps.length} partes de 10 páginas.`);
+  }
+  const lid = "ler-" + d.id;
+  o.log("Apagando as páginas antigas deste livro (se houver)…"); await DB.excluirPaginas(lid);
+  let feitas = 0, nRefs = 0;
+  for(const c of caps){
+    for(let p = c.p0, seq = 1; p <= c.p1; p++, seq++){
+      const img = await renderizarPagina(pdf, p, 1000);
+      let refs = []; try{ refs = typeof bbRefsPdf === "function" ? await bbRefsPdf(pdf, p) : []; }catch(e){}
+      const doc = { id: lid + "_" + c.n + "_" + seq, licaoId: lid, chave: lid + "|" + c.n, dia: c.n, seq, pagina: p, img }; if(refs && refs.length) doc.refs = refs;
+      await DB.salvarPagina(doc); nRefs += (refs || []).length;
+      feitas++; o.bar(.1 + .88 * feitas / N); if(feitas % 20 === 0) o.log(`Páginas guardadas: ${feitas} de ${N}…`);
+    }
+  }
+  const dados = Object.assign({}, d, { paginas: N, capitulos: caps, caps: caps.length, v: Date.now() });
+  delete dados.link;
+  if(o.capa){ try{ dados.capa = await renderizarPagina(pdf, 1, 360); }catch(e){} }
+  await lerGravarLista(lerAtualizarEntrada(d.id, dados)); o.bar(1);
+  o.log(`${nRefs} referências bíblicas viraram link.`);
+  return { paginas: N, caps: caps.length };
+}
+function confirmarSimples(t){ try{ return window.confirm(t); }catch(e){ return true; } }
+
 DB.onAuth(async u => {
   usuario = u;
   try{
@@ -10641,6 +11380,8 @@ function capaLivro(tri){
 }
 function diasFeitos(L){ return L.dias.filter(d => resDe(L, d)).length; }
 function telaEstudar(){
+  if(estudoVista === "biblia") return telaBiblia();
+  if(estudoVista === "ler") return telaLivroLer();
   if(estudoVista === "dias" && estudoLicao && LICOES.includes(estudoLicao)) return telaEstudarDias();
   if(estudoVista === "licoes" && LICOES.some(l => l.trimestre === estudoTri)) return telaEstudarLicoes();
   return telaEstudarLivros();
@@ -10653,11 +11394,12 @@ function estanteDeLivros(tris){
       return `<button type="button" class="livro ${t === atual ? "atual" : ""}" data-tri="${esc(t)}">${capaLivro(t)}<span class="livro-tx"><b>${esc(tituloLivro(t))}</b><small>${esc(nomeTrimestre(t))}</small><small>${ls.length} ${ls.length === 1 ? "lição" : "lições"} · ${feitos} de ${ls.length * 7} dias feitos</small>${t === atual ? `<span class="badge sala-ativa">Trimestre atual</span>` : ""}</span>${tris.length === 1 ? (() => { const agora = LICOES[indiceLicaoAtual()]; return `<span class="livro-lics" aria-hidden="true">${ls.map(l => { const n = diasFeitos(l); return `<i class="${n >= 7 ? "ok" : n ? "meio" : ""}${l === agora ? " agora" : ""}"><b>${esc(String(l.n))}</b><small>${esc(l.titulo || "")}</small><em style="--p:${Math.round(100 * n / 7)}%"></em></i>`; }).join("")}</span>`; })() : ""}</button>`; }).join("")}</div>`
       : `<p class="vazio">Ainda não há lições publicadas.</p>`;
 }
-function telaEstudarLivros(){
+function telaEstudarLivrosAntiga(){
   estudoVista = "livros";
   const tris = trimestresComLicao();
-  app.innerHTML = `<div class="estudo-area">${cabPagina("Lição", tris.length === 1 ? "1 livro" : tris.length + " livros", "Qual livro você quer abrir?", "Toque na capa para ver as lições. Em cada uma você estuda e faz o quiz.")}
-    <section class="panel pg-card">${estanteDeLivros(tris)}</section></div>`;
+  app.innerHTML = `<div class="estudo-area">${cabPagina("Estudar", (tris.length + 1) + " livros", "Qual livro você quer abrir?", "Toque na capa para ver as lições. Em cada uma você estuda e faz o quiz.")}
+    <section class="panel pg-card">${estanteDeLivros(tris)}<div class="livros um bib-estante">${htmlLivroBiblia()}</div></section></div>`;
+  const _bib = $("abrirBiblia"); if(_bib) _bib.onclick = () => { tocar("toque"); estudoVista = "biblia"; bibLivro = -1; bibCap = 0; window.scrollTo(0, 0); telaBiblia(); };
   app.querySelectorAll("[data-tri]").forEach(b => b.onclick = async () => { if(!(await abrirLivro(b, b.dataset.tri))) return; estudoTri = b.dataset.tri; estudoVista = "licoes"; window.scrollTo(0, 0); telaEstudarLicoes(); });
 }
 function telaEstudarLicoes(){
@@ -13064,7 +13806,7 @@ async function importarDaApi(o, de, ate){
 function admLicao(){
   const tri = lsGet(KEY+":tri", ""), ini = lsGet(KEY+":ini", "");
   $("admC").innerHTML = `<section class="panel larga"><h3 class="h3">Cadastrar lição</h3>
-    <p class="muted small">Busque a lição na internet ou envie o PDF. Nos dois casos o site separa as lições e os dias, guarda as páginas como imagem (a aba Lição fica igual ao livro) e o texto. As perguntas entram depois, em <b>Cadastrar perguntas</b>, pela planilha.</p>
+    <p class="muted small">Busque a lição na internet ou envie o PDF. Nos dois casos o site separa as lições e os dias, guarda as páginas como imagem (a aba Livros fica igual ao livro) e o texto. As perguntas entram depois, em <b>Cadastrar perguntas</b>, pela planilha.</p>
     <div class="adm-duo"><div class="adm-a">
     <div class="adm-campos">
       <div class="field"><label for="iTri">Trimestre (código)</label><input type="text" id="iTri" placeholder="ex.: 2027-t1" value="${esc(tri)}"></div>
@@ -13083,7 +13825,7 @@ function admLicao(){
       </div>
       <button class="btn btn-ghost" id="iGo">Importar o PDF</button></div>
     </div><div class="adm-b">
-    <div class="linha-sw"><div class="txt"><strong>Guardar as páginas como imagem</strong><span>A aba Lição mostra cada página igual ao PDF (tirinha, diagramação). Demora alguns minutos e usa mais espaço no banco</span></div><button class="switch" role="switch" aria-checked="true" id="iImg"></button></div>
+    <div class="linha-sw"><div class="txt"><strong>Guardar as páginas como imagem</strong><span>A aba Livros mostra cada página igual ao PDF (tirinha, diagramação). Demora alguns minutos e usa mais espaço no banco</span></div><button class="switch" role="switch" aria-checked="true" id="iImg"></button></div>
     <div class="linha-sw"><div class="txt"><strong>Publicar ao importar</strong><span>Ligado: a lição já aparece para todos. Enquanto a planilha de perguntas não for importada, valem as perguntas que já vêm no site (se houver para esse trimestre)</span></div><button class="switch" role="switch" aria-checked="true" id="iPub"></button></div>
     <div class="linha-sw"><div class="txt"><strong>Substituir lições já cadastradas</strong><span>Desligado: pula as lições desse trimestre que já existem</span></div><button class="switch" role="switch" aria-checked="false" id="iSubst"></button></div>
     </div></div>
@@ -13116,7 +13858,7 @@ function admLicao(){
           : `<span>Veja o motivo no registro acima.</span>`);
       }
       if(!r.ok && !r.pulou) log("❌ Nenhuma lição foi salva.");
-      else log(`✅ Pronto: ${r.ok} lição(ões) salva(s)${r.pulou ? `, ${r.pulou} mantida(s)` : ""}${o.pub ? " e publicada(s): já aparecem em Lição." : " como rascunho: para aparecerem em Lição (estudo e quiz), publique em \"Cadastrar perguntas\"."} Agora importe as perguntas pela planilha em "Cadastrar perguntas".`);
+      else log(`✅ Pronto: ${r.ok} lição(ões) salva(s)${r.pulou ? `, ${r.pulou} mantida(s)` : ""}${o.pub ? " e publicada(s): já aparecem em Livros." : " como rascunho: para aparecerem em Livros (estudo e quiz), publique em \"Cadastrar perguntas\"."} Agora importe as perguntas pela planilha em "Cadastrar perguntas".`);
       await recarregarLicoes();
       if(r.ok || r.pulou) aviso("Importação concluída");
     }catch(e){ log("❌ " + (e.message || e)); er.textContent = e.message || String(e); }
@@ -13284,7 +14026,7 @@ async function admPerguntas(){
       <div class="field"><label for="vDatas">Datas (texto)</label><input type="text" id="vDatas" value="${esc(L.datas||"")}" placeholder="26 de setembro a 2 de outubro"></div><div class="field"><label for="vIni">Sábado inicial</label><input type="date" id="vIni" value="${esc(L.inicio)}"></div></div>
       <div class="tabs dias-adm" role="tablist">${NOMES_DIAS.map((d,k)=>`<button role="tab" aria-selected="${k===valDia}" data-d="${k}">${CURTOS[k]} (${L.dias[k].length})</button>`).join("")}</div>
       <div class="field"><label for="vTema">Tema de ${NOMES_DIAS[valDia]}</label><input type="text" id="vTema" value="${esc(L.temas[valDia])}"></div>
-      <div class="field"><label for="vResumo">Resumo do dia (aparece na aba Lição)</label><textarea id="vResumo">${esc(L.resumos[valDia]||"")}</textarea></div>
+      <div class="field"><label for="vResumo">Resumo do dia (aparece na aba Livros)</label><textarea id="vResumo">${esc(L.resumos[valDia]||"")}</textarea></div>
       <details style="margin-bottom:14px"><summary class="muted" style="cursor:pointer;font-weight:700">Texto do dia (${fmt((L.textos[valDia]||"").length)} caracteres)</summary><textarea id="vTexto" style="min-height:160px;margin-top:8px">${esc(L.textos[valDia]||"")}</textarea></details>
       <h3 class="h3">Perguntas de ${NOMES_DIAS[valDia]}</h3>
       <div class="linha-sw" style="border-top:0;padding-top:0"><div class="txt"><strong>Perguntas que aparecem para o jogador</strong><span>${qs.filter(q=>!q.reflexao).length} objetiva(s) cadastrada(s)${qs.some(q=>q.reflexao) ? " + reflexão (sempre no fim)" : ""}. Cada pessoa recebe um sorteio diferente.</span></div><input type="number" id="vQtd" min="1" max="10" value="${L.qtd[valDia]}" style="width:84px;text-align:center;padding:10px"></div>
@@ -27005,7 +27747,7 @@ async function sqVerPerguntas(x){
   }
 
   /* ---------- faixa de cima: Voltar + nome da tela (sem moedas e dinheiro) ---------- */
-  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Lição', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
+  var TITULOS = { inicio:'Início', ranking:'Corrida do Rolo', estudar:'Livros', quiz:'Quiz da lição', album:'Álbum', mural:'Mural', missoes:'Missões', loja:'Loja', jogos:'Jogos', copa:'Copa Rolo', conta:'Minha conta', admin:'Admin', salas:'Salas' };
   /* histórico das telas: o Voltar de cima volta para a tela anterior de verdade */
   var HIST = [], VOLTANDO = false;
   (function(){
